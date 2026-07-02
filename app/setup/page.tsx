@@ -115,7 +115,7 @@ export default async function SetupPage() {
       <div className="mt-8 p-4 bg-blue-50 rounded-lg">
         <h3 className="font-semibold text-blue-900 mb-2">Why is the database empty?</h3>
         <p className="text-blue-800 text-sm">
-          When you migrated from Vercel to Replit, the database migrations weren't automatically applied to your
+          When you moved your project to Replit, the database migrations weren't automatically applied to your
           Supabase cloud database. These migrations create all the tables (renewals, clients, submissions, etc.) that
           your app needs to function.
         </p>

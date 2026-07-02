@@ -95,8 +95,8 @@ export default function EnvSetupPage() {
                     <AlertCircle className="h-4 w-4" />
                     <AlertTitle>Missing Environment Variables</AlertTitle>
                     <AlertDescription>
-                      Some required environment variables are missing. Please set them in your Vercel project settings
-                      or .env file.
+                      Some required environment variables are missing. Add them in your Replit Secrets panel
+                      (Tools {'>'} Secrets) or in your .env file.
                     </AlertDescription>
                   </Alert>
                 )}
@@ -111,28 +111,17 @@ export default function EnvSetupPage() {
               <CardDescription>How to set up your QQCatalyst environment variables</CardDescription>
             </CardHeader>
             <CardContent>
-              <Tabs defaultValue="vercel">
+              <Tabs defaultValue="replit">
                 <TabsList className="mb-4">
-                  <TabsTrigger value="vercel">Vercel</TabsTrigger>
+                  <TabsTrigger value="replit">Replit Secrets</TabsTrigger>
                   <TabsTrigger value="local">.env File</TabsTrigger>
                 </TabsList>
 
-                <TabsContent value="vercel" className="space-y-4">
+                <TabsContent value="replit" className="space-y-4">
                   <ol className="list-decimal list-inside space-y-4">
-                    <li>
-                      Go to your Vercel project dashboard
-                      <Button
-                        variant="link"
-                        className="px-2"
-                        onClick={() => window.open("https://vercel.com/dashboard", "_blank")}
-                      >
-                        <ExternalLink className="h-4 w-4 mr-1" />
-                        Open Vercel Dashboard
-                      </Button>
-                    </li>
-                    <li>Select your project and go to "Settings" tab</li>
-                    <li>Click on "Environment Variables" in the left sidebar</li>
-                    <li>Add the following environment variables:</li>
+                    <li>Click the <strong>Tools</strong> button in the left sidebar of your Replit workspace</li>
+                    <li>Select <strong>Secrets</strong> from the menu</li>
+                    <li>Add each of the following environment variables:</li>
                   </ol>
 
                   <div className="bg-muted p-4 rounded-md space-y-2">
@@ -202,8 +191,8 @@ QQ_TOKEN_URL=https://login.qqcatalyst.com/oauth/token`)
                   <Alert>
                     <AlertTitle>Important</AlertTitle>
                     <AlertDescription>
-                      After adding environment variables in Vercel, you need to redeploy your application for the
-                      changes to take effect.
+                      After adding secrets in Replit, they are available immediately. No redeploy is needed for development.
+                      For production, republish your app via the Deploy button.
                     </AlertDescription>
                   </Alert>
                 </TabsContent>
