@@ -1,0 +1,224 @@
+Replace the entire CasCRM / InsureTrac dashboard layout with the new light premium “DejavÜ AI Copilot” concept.
+
+IMPORTANT:
+- Do not delete database tables.
+- Do not break existing routes.
+- Do not remove existing Supabase auth or role-based access.
+- Keep all existing pages functional: dashboard, leads, clients, policies, renewals, submissions, quotes, tasks, activities, call log, reports, users, markets, integrations, preferences.
+- Replace the shell/layout UI only.
+- Use the existing Next.js 14 App Router structure.
+- Use Tailwind/shadcn/radix patterns already in the repo.
+- Use real data where existing actions/API already exist; otherwise fallback to safe mock data only for UI placeholders.
+
+BRANDING:
+- Product: Casurance InsureTrac CRM
+- AI assistant name must be exactly: DejavÜ
+- The U must be uppercase with two dots: Ü
+- Remove all Grok/xAI references.
+- Use: “DejavÜ — powered by OpenAI”
+- Sidebar AI menu label: “DejavÜ AI”
+- Chat placeholder: “Ask DejavÜ anything...”
+
+DESIGN GOAL:
+Create a light premium SaaS dashboard inspired by OpenAI, Google Workspace, Linear, Stripe, and Vercel:
+- Light theme
+- Soft white background
+- Rounded cards
+- Aurora pastel gradients
+- Glassmorphism
+- Subtle glow borders
+- Clean left sidebar
+- Top global search
+- KPI cards
+- Pipeline board
+- Production charts
+- Renewal table
+- Recent activity
+- Right-side AI Copilot panel
+
+CREATE / UPDATE THESE FILES:
+
+1. components/layout/AppShell.tsx
+Create the main CRM layout:
+- Left sidebar
+- Top header
+- Main content area
+- Right AI Copilot panel optional on dashboard
+- Responsive layout
+
+Sidebar links:
+Dashboard -> /dashboard
+DejavÜ AI -> /ai
+Leads -> /leads
+Clients -> /clients
+Policies -> /policies
+Renewals -> /renewals
+Submissions -> /submissions
+Quotes -> /quotes
+Tasks -> /tasks
+Activities -> /activities
+Call Log -> /call-log
+Pipeline -> /reports/pipeline
+Production -> /reports/production
+Commissions -> /reports/commissions
+Analytics -> /reports/analytics
+Users -> /admin/users
+Markets -> /markets
+Integrations -> /integrations
+Preferences -> /settings
+
+Top bar:
+- Global Search input
+- New Submission button linking to /submissions/new
+- Notification bell with alert badge
+- User menu
+
+2. components/dashboard/PremiumDashboard.tsx
+Build the main dashboard using:
+- KPI cards:
+  Total Items
+  Pending
+  Overdue
+  Converted
+  Premium MTD
+- KPI overview chart
+- Pipeline donut
+- Conversion trend chart
+- Pipeline kanban columns:
+  Pending
+  In Review
+  Awaiting UW
+  Bound
+- Recent Activity
+- Upcoming Renewals
+- Tasks
+
+Use existing dashboard/renewals/submissions/leads data if available.
+Do not hardcode permanently if real data functions exist.
+
+3. components/ai/DejavuCopilot.tsx
+Build right-side AI Copilot panel:
+Header:
+DejavÜ
+powered by OpenAI
+
+Sections:
+- Morning brief
+- Pending submissions
+- Overdue renewals
+- Policies expiring in 30 days
+- Risks awaiting underwriting
+- Recommended actions
+- AI insights
+- Ask DejavÜ chat box
+
+Actions/buttons:
+- Which renewals should I prioritize?
+- Show trucking renewals due in 30 days
+- What’s my production this month?
+- Who hasn’t been contacted in 60 days?
+
+4. app/api/ai/dejavu/route.ts
+Create OpenAI-powered API route.
+
+Use env:
+OPENAI_API_KEY
+
+Model:
+Use process.env.OPENAI_MODEL || "gpt-4o-mini"
+
+The route should:
+- Accept POST { message, context }
+- Pull CRM context server-side when possible:
+  leads
+  renewals
+  submissions
+  clients
+  tasks
+  policies
+  call logs
+- Never expose secrets client-side.
+- Return JSON { answer, actions, alerts }
+
+System prompt:
+“You are DejavÜ, Casurance’s AI insurance CRM copilot. You help prioritize renewals, submissions, leads, clients, policies, call logs, and agency production. Be concise, practical, sales-focused, and compliance-aware. You can recommend actions but should not claim to bind coverage, change policies, or send messages unless a user confirms.”
+
+5. app/api/alerts/route.ts
+Create alerts endpoint returning:
+- overdue renewals
+- submissions waiting more than 7 days
+- policies expiring within 30 days
+- leads with no activity in 48 hours
+- clients not contacted in 60 days
+- tasks due today/overdue
+
+Use existing tables/actions where available.
+Return safe empty arrays if table/function does not exist.
+
+6. app/dashboard/page.tsx
+Replace current dashboard page with PremiumDashboard wrapped in AppShell.
+
+7. app/layout.tsx or existing root layout
+Apply global font/style updates:
+- clean sans font
+- white background
+- improved antialiasing
+- no dark default dashboard
+
+8. styles/globals.css
+Add premium utility classes:
+- glass-card
+- aurora-card
+- glow-border
+- soft-grid-bg
+- gradient-icon
+- ai-panel
+
+9. DO NOT BREAK EXISTING ROUTES
+Every existing link should keep working.
+If a route does not exist, create a placeholder page that says “Coming soon” but keeps layout.
+
+10. AI FEATURES TO WIRE
+DejavÜ must support these intents:
+- summarize dashboard
+- prioritize renewals
+- list overdue items
+- recommend follow-up actions
+- draft renewal email
+- draft underwriter follow-up
+- identify at-risk revenue
+- summarize submissions awaiting UW
+- show production this month
+- show clients not contacted recently
+- create suggested tasks but do not insert tasks without user confirmation
+
+11. ALERT FEATURES
+Create live alert cards for:
+- Overdue renewal
+- Upcoming expiration
+- Submission stale
+- Missing documents
+- No client contact
+- High premium opportunity
+- Follow-up due
+
+12. VISUAL REQUIREMENTS
+- No dark dashboard.
+- Keep light theme.
+- Use colorful gradient accents.
+- DejavÜ panel on the right.
+- Make dashboard feel premium and modern.
+- Remove duplicate “Leads” menu item if it exists.
+- Replace “Grok AI Copilot” with “DejavÜ”.
+- Use OpenAI branding text only: “powered by OpenAI”.
+
+13. VERIFY
+Run:
+pnpm install
+pnpm lint
+pnpm build
+
+Fix all TypeScript/build errors.
+Commit changes with:
+git add .
+git commit -m "Replace dashboard with DejavÜ AI copilot layout"

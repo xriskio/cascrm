@@ -1,0 +1,3 @@
+- [QQCatalyst OAuth + API](qqcatalyst-auth.md) — `client_credentials` only grant that works for token acquisition; bearer token from user is the only viable path for data endpoints
+- [Next.js client/server type imports](nextjs-type-imports.md) — never import types from API routes into client components; extract to types/ instead
+- [QQCatalyst Renewal Workflows](qqcatalyst-renewal-workflows.md) — Mark as Renewed, Create Future Policy, and 60/30/15-day retention reminders wired into Renewals page with DB columns

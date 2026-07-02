@@ -1,0 +1,303 @@
+Getting Started With the QQCatalyst API
+The QQCatalyst API allows developers to build apps that integrate with QQCatalyst and securely access Catalyst data via our application services. If you would like to integrate with Catalyst, we have everything you need right here. To get started with Catalyst API integration, please contact our API team via email. We’ll then talk with you about becoming an API partner.
+
+In order to interact with the Catalyst API, you will need to register with QQ Solutions as an API partner. After successfully registering, we will provide you with security tokens and credentials for use during authentication, as documented in the security section of this site. Subsequently, each of your insurance agency customers will need to work with you directly to allow your app to access to their individual Catalyst accounts.
+
+Once you have registered as an API partner, you can download our sample application and view our detailed API documentation. We will also set you with a sandbox Catalyst account (for a nominal annual fee) and help you bring your product to life.
+
+Release Updates and Additions
+Version 6.0.2 Highlights
+Enterprise
+Enterprise Personal Drivers GET
+Added a new endpoint to get paginated personal auto driver details for all policies within a last-modified date range, ordered by tenant Id.
+Enterprise Personal Vehicles GET
+Added a new endpoint to get paginated personal auto vehicle details for all policies within a last-modified date range, ordered by tenant Id.
+Enterprise Commercial Drivers GET
+Added a new endpoint to get paginated commercial auto driver details for all policies within a last-modified date range, ordered by tenant Id.
+Enterprise Commercial Vehicles GET
+Added a new endpoint to get paginated commercial auto vehicle details for all policies within a last-modified date range, ordered by tenant Id.
+Version 5.1.32 Highlights
+Personal Auto Driver
+Add Personal Auto Driver PUT
+Added a new endpoint to create a Personal Auto Driver.
+Personal Auto Drivers GET
+Added a new endpoint for getting the list of all Personal Auto Driver details based on policyDetailId.
+Personal Auto Vehicles
+Add Personal Auto Vehicle GET
+Added a new endpoint to create a Personal Auto Vehicle.
+Personal Auto Vehicles GET
+Added a new endpoint for getting the list of all Personal Auto Vehicle details based on policyDetailId.
+Customers
+Update CustomerSource PUT
+Added a new endpoint to update CustomerSourceId for a customer.
+Customer LastModifiedCreated GET
+Updated the endpoint to return CustomerSource details along with the list of customers.
+Acord Forms
+Download Acord Form GET
+Added a new endpoint to download the Acord Form file content based on Acord Form ID.
+Version 5.1.16 Highlights
+Commercial Auto Drivers
+Commercial Auto Drivers GET
+Provides a new method for getting a list of drivers for a Commercial Auto policy detail.
+Policies
+PolicySummaryForApi GET
+Updated endpoint to return a list of Policy Agency Fees along with policy summary info details.
+LastModifiedCreated GET
+Updated endpoint to return a list of Policy Agency Fees along with modified policies given a date range with paging.
+Policies Info
+PolicyInfo GET
+Updated endpoint to return a list of Policy Agency Fees along with basic policy info including agent and CSR.
+Version 5.1.12 Highlights
+Policy Premium
+Policy Premium GET
+Added a new endpoint to get the Policy Premium of a policy by Policy ID.
+Add or Update Policy Premium POST
+Added a new endpoint to add or update the Policy Premium of a policy.
+Policies
+PolicySummaryForApi GET
+Updated endpoint to return a list of ProducerIDs along with policy summary info details.
+LastModifiedCreated GET
+Updated endpoint to return a list of ProducerIDs along with modified policies given a date range with paging.
+PoliciesInfo
+PolicyInfo GET
+Updated endpoint to return a list of ProducerIDs along with basic policy info including agent and CSR.
+Version 5.1.7 Highlights
+Policies
+Contractors Underwriting GET
+Added a new endpoint to get the Contractors Underwritings of a policy by Policy Id.
+Add or Update Contractors Underwriting POST
+Added a new endpoint to add or update the Contractors Underwritings of a policy.
+Extended PolicyInfo GET
+Added a new endpoint to get the Extended PolicyInfo of a policy by Policy Id.
+Update Extended PolicyInfo POST
+Added a new endpoint to add or update the Extended PolicyInfo of a policy.
+General Liability Underwriting GET
+Added a new endpoint to get the General Liability Underwritings of a policy by Policy Id.
+Add or Update General Liability Underwriting POST
+Added a new endpoint to add or update the General Liability Underwritings of a policy.
+Policy NamedInsured GET
+Added a new endpoint to get the Policy NamedInsured by Policy Id.
+Update Policy NamedInsured POST
+Added a new endpoint to update the Policy NamedInsured.
+Reset Policy NamedInsured POST
+Added a new endpoint to reset the Policy NameInsured to default based on customer name.
+Policy NamedInsured DELETE
+Added a new endpoint to delete the Policy NameInsured.
+Policy Payment Plan Info GET
+Added a new endpoint to get the Policy Payment Plan Info by Policy Id.
+Update Policy Payment Plan Info POST
+Added a new endpoint to update the Policy Payment Plan Info.
+Update Policy Attachment POST
+Added a new endpoint to update the Policy Attachment.
+Policy Attachment DELETE
+Added a new endpoint to delete the Policy Attachment.
+Policy Binder Info GET
+Added a new endpoint to get the Policy Binder Info by Policy Id.
+Update Policy Binder Info POST
+Added a new endpoint to update the Policy Binder Info.
+Policy Comm Products CompletedOperations GET
+Added a new endpoint to get the Policy Comm Products CompletedOperations Underwriting by Policy ID.
+Add or Update Policy Comm Products CompletedOperations Underwriting. POST
+Added a new endpoint to add or update the General Liability Underwritings of a policy.
+PolicyForms GET
+Added a new endpoint to get the PolicyForms by Policy Id.
+Update PolicyForm POST
+Added a new endpoint to update the PolicyForm.
+PolicyForm DELETE
+Added a new endpoint to delete the PolicyForm.
+Prior Policy Info GET
+Added a new endpoint to get the Prior Policy Info by Policy Id.
+Update Prior Policy Info POST
+Added a new endpoint to update the Prior Policy Info.
+Update Policy Underwriting Questions POST
+Added a new endpoint to update the Policy Underwriting Questions.
+Policy Underwriting Questions DELETE
+Added a new endpoint to delete the Policy Underwriting Questions.
+Version 5.1.6 Highlights
+Carriers
+GetAllCarriersWithParentCarrier GET
+Added a new endpoint to get the list of all the Carries along with thier Parent Carrier information.
+Version 5.0.7 Highlights
+Locations
+UserLocationsV2 GET
+Added a new endpoint to get the current user's list of locations and their correspodning default state codes. This is an improved and efficient version for UserLocations endpoint.
+LocationInfo GET
+Updated endpoint to return address details such as street, city, state and zip.
+Version 5.0.5 Highlights
+PoliciesInfo
+PolicyInfo GET
+Increased the threshold to 120 requests per minute.
+Version 5.0.1 Highlights
+Contacts
+Contacts PUT
+Added the ability to declare Agent and CSR IDs. New integer parameters: AgentId, CSRId.
+Policies
+Policies PUT
+Added the ability to declare Producers and Policy Source. New parameters: PolicySourceID, PolicySourceDetails, and Producers.
+Version 4.94 Highlights
+Contacts
+Contacts PUT
+Added the ability to declare Agent and CSR IDs. New integer parameters: AgentId, CSRId.
+Policies
+Policies PUT
+Added the ability to declare Producers and Policy Source. New parameters: PolicySourceID, PolicySourceDetails, and Producers.
+Version 4.57 Highlights
+Policies
+Policies PUT
+Added The ability to declare Agent and CSR IDs. New integer parameters: AgentId, CSRId.
+Version 4.43 Highlights
+Billing
+BillingLastModifiedCreated GET
+Added a new endpoint for getting customer billing information for a specific date range with paging. Available query string parameters: startDate, endDate, pageNumber, pageSize.
+Version 4.39 Highlights
+Invoices
+Invoices GET
+Added a new endpoint for getting invoice information with billing details.
+Version 4.37 Highlights
+Contacts
+ContactSummaryDTO GET
+Added a new endpoint for getting contact summary info for a single contact.
+Policies Billing
+Customer GET
+Changed the return type of this endpoint to include additional information. For payments the endpoint now returns user id of the person who collected the payment, location id, and payment type.
+Version 4.30 Highlights
+Contacts Billing
+CompanyCommission GET
+Added a new endpoint for getting company commission billing information for a customer.
+CompanyPremium GET
+Added a new endpoint for getting company premium billing information for a customer.
+Customer GET
+Added a new endpoint for getting customer billing information for a customer.
+FinancePremium GET
+Added a new endpoint for getting finance premium billing information for a customer.
+ProducerCommission GET
+Added a new endpoint for getting producer commission billing information for a customer.
+NonCustomers Billing
+CompanyCommission GET
+Added a new endpoint for getting company commission billing information for a noncustomer. This endpoint is available for carriers, MGAs and prospects.
+CompanyPremium GET
+Added a new endpoint for getting company premium billing information for a noncustomer. This endpoint is available for carriers, MGAs and prospects.
+Customer GET
+Added a new endpoint for getting customer billing information for a noncustomer. This endpoint is available for prospects.
+FinancePremium GET
+Added a new endpoint for getting finance premium billing information for a noncustomer. This endpoint is available for finance companies and prospects.
+ProducerCommission GET
+Added a new endpoint for getting producer commission billing information for a noncustomer. This endpoint is available for employees and prospects.
+Policies Billing
+CompanyCommission GET
+Added a new endpoint for getting company commission billing information for a policy.
+CompanyPremium GET
+Added a new endpoint for getting company premium billing information for a policy.
+Customer GET
+Added a new endpoint for getting customer billing information for a policy.
+FinancePremium GET
+Added a new endpoint for getting finance premium billing information for a policy.
+ProducerCommission GET
+Added a new endpoint for getting producer commission billing information for a policy.
+Version 4.28 Highlights
+Policies
+Policy Info GET
+Updated endpoint to return additional 'CreatedBy' property
+Adjustments GET
+Added a new endpoint for getting a list of adjustments for a policy.
+Version 3.10 Highlights
+Throttling technologies have been added to the QQCatalyst API. After this release, if a third party partner attempts to make more than 60 calls in one minute to the same endpoint for the same QQID/Tenant the partner will receive a 401 - Unauthorized response with a message body of 'You have exceeded the maximum allowed attempts for this endpoint on the QQCatalyst API for this QQID/tenant. Maximum admitted 60 requests per Minute'
+Contacts
+Customer Detail Summary GET
+Provides a new method for getting a summary of detail information about a customer.
+Business Contacts GET
+Provides a new method for getting the business contacts for a commercial customer.
+Additional Contacts GET
+Provides a new method for getting the additional contacts for a personal customer.
+Employers GET
+Provides a new method for getting the employers list for a customer.
+Policies
+Policy Summary Details GET
+Provides a new method for getting a summary of detail information about a policy.
+Policy General Locations GET
+Provides a new method for getting a list of the general locations for a policy.
+Personal Auto Policy Details Drivers List GET
+Provides a new method for getting a list of drivers for a Personal Auto policy detail.
+Personal Auto Policy Details Driver Details GET
+Provides a new method for getting a specific driver's details on a Personal Auto policy detail.
+Personal Auto Policy Details Liability Coverages List GET
+Provides a new method for getting a list of liability coverages on a Personal Auto policy detail.
+Personal Auto Policy Details Physical Damages List GET
+Provides a new method for getting a list of phsyical damages on a specific vehicle on a Personal Auto policy detail.
+Version 3.8 Highlights
+Search
+Search Policies With Dates GET
+Provide a new method to perform advanced searches against policies including using Effective and Expiration date ranges in the query
+Contacts
+Account Info GET
+Provide a new method to get the Account Info details the assigned including Agent and CSR for a Contact
+Policies
+Policy Info GET
+Provide a new method to get the Basic Policy Info including Agent and CSR
+Commercial Auto Vehicles GET
+Get a list of vehicles on a Commercial Auto Policy Details
+Homeowners Locations GET
+Get a list of locations on a Homeowners Policy Details
+Personal Auto Vehicles GET
+Get a list of vehicles on a Personal Auto Policy Details
+Version 3.7 Highlights
+The technology used to serve our Catalyst APIs has been upgraded from WCF to the Microsoft WebAPI architecture built of the MVC platform. This provides a more efficient and customizable system and combines the best of both architectures. All existing API methods have been configured to use new, easier to configure signatures that would allow future versions of the same method to exist while the old ones remain. Our goal was to maintain 100% backwards compatibility with the existing APIs and their respected URLs to minimize or eliminate impact to 3rd party consumers.
+Use of the QQCatalyst API Test Harness tool has been deprecated.
+Developers can log into their own test tenants using https://app.qqcatalyst.com/apideveloper and run API tests without having to know their bearer token, this functionality replaces the QQCatalyst API Test Harness.
+New functionality has been added to allow developers to directly test API methods on http://api.qqcatalyst.com/Help. A "Test this API" button in the lower right hand corner of the screen of each API method, will allow developers to enter the requested parameters and send the request. An encrypted bearer token is required to test methods using this tool. Bearer token can be retrieved from https://app.qqcatalyst.com/apideveloper
+Added / Modified API Methods
+Customers GET
+Added a parameter to the method used to get Customer Details to indicate if the user wants all the details including tasks/notes/files/ACORDs
+Contact Addresses GET
+Return a list of addresses for a contact.
+Contact XDates GET
+Return a list of XDates for a contact.
+Version 3.6 Highlights
+Contacts - Employees
+Employee Shifts
+Provide a way for getting and updating Employee Shifts, found in the employee's user preferences tab in QQCatalyst.
+Employee Details
+Provide a way to get an employee's User Details
+Updates beyond this point refer to the old API format. Refer to Technical Documentation for the new method format and layout.
+Version 3.5 Highlights
+Contacts
+Vendor/{vendorID} GET
+Get the full entity details for a Vendor type Business
+Version 3.4 Highlights
+Contacts
+Contacts By Date Modified or Created with Pagination GET
+Available query string parameters: startDate, endDate, pageNumber, pageSize
+Use this method to get a list of contacts that have been modified or created for a specific data range. This is an extension of a method that already exists but it contains additional parameters to include paging. If you are using the old method and are experiencing issues please adjust your system to use the new, paged result set. By default the results are paged at 100 records and the max requested page count is 500.
+Contact Tasks GET
+Available query string parameters: pageNumber, pageSize, orderBy, orderDirection
+Use this method to get a list of tasks associated to a contact. This is not the employee assigned to the contact.
+Employee Tasks GET
+Available query string parameters: pageNumber, pageSize, orderBy, orderDirection
+Use this method to get a list of tasks associated to an Employee.
+Mark Task Complete POST
+Use this method to update a task to completed status.
+Update Task Progress POST
+Use this method to update a task. TaskDTO properties ID, Complete (percentage), Status and ReminderDate(Optional) should be filled. Status= Not Started, Waiting, In Progress, Deferred, Completed
+Contact Notes GET
+Available query string parameters: pageNumber, pageSize, orderBy, orderDirection
+Use this method to get a list of notes associated to a contact
+Policies
+Policies By Date Modified or Created with Pagination GET
+Available query string parameters: startDate, endDate, pageNumber, pageSize
+Get a list of modified policies given a date range with paging. This is an extension of a method that already exists but it contains additional parameters to include paging. If you are using the old method and are experiencing issues please adjust your system to use the new, paged result set. By default the results are paged at 100 records and the max requested page count is 500.
+Policy DownPayment GET
+Get the down payment information for a policy.
+Commercial Inland Marine Policies
+Various methods will be found here to read and manipulate the Policy Detail sections of a Commercial Inland Marine Policies. Some methods will be found without the {policyDetailID} parameter. These methods also cover policies with the Equipment Floater and Contractor"s Equipment Floater lines of business.
+Personal Inland Marine Policies
+Various methods will be found here to read and manipulate the Policy Detail sections of a Personal Inland Marine Policy. Some methods will be found without the {policyDetailID} parameter.
+Files
+Policy Files GET
+Available query string parameters: downloadAs, pageNumber, pageSize
+Get a list of files associated to a Policy ID, alternatively you can request the byte[] of the file with "downloadAs"= None, Thumbnail, Original. This is an extension of a method that already exists but it contains additional parameters to include paging. If you are using the old method and are experiencing issues please adjust your system to use the new, paged result set.
+Contact Files GET
+Available query string parameters: downloadAs, pageNumber, pageSize
+Get a list of files associated to a Contact ID, alternatively you can request the byte[] of the file with "downloadAs"= None, Thumbnail, Original. This is an extension of a method that already exists but it contains additional parameters to include paging. If you are using the old method and are experiencing issues please adjust your system to use the new, paged result set.
+© 2026 - QQ Catalyst APIPrivacy Policy
+
+<

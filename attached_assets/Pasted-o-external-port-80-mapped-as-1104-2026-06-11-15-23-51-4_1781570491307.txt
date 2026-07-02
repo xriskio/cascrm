@@ -1,0 +1,214 @@
+o external port 80 (mapped as 1104)
+
+
+2026-06-11 15:23:51.44
+5d579c46
+User
+> next start -p 5000 -H 0.0.0.0
+
+2026-06-11 15:23:51.44
+5d579c46
+User
+> insurance-portal@0.1.0 start
+
+2026-06-11 15:23:52.18
+5d579c46
+User
+- Local: http://localhost:5000
+
+2026-06-11 15:23:52.18
+5d579c46
+User
+- Network: http://0.0.0.0:5000
+
+2026-06-11 15:23:52.18
+5d579c46
+User
+▲ Next.js 14.2.16
+
+2026-06-11 15:23:52.18
+5d579c46
+User
+✓ Starting...
+
+2026-06-11 15:23:52.70
+5d579c46
+User
+✓ Ready in 1077ms
+
+2026-06-11 15:24:10.09
+5d579c46
+System
+system: received signal terminated
+
+2026-06-11 15:24:31.64
+5d579c46
+System
+starting up user application
+
+2026-06-11 15:24:31.64
+5d579c46
+System
+forwarding local port 5000 to external port 80 (mapped as 1104)
+
+2026-06-11 15:24:31.64
+5d579c46
+System
+metasidecar: loaded enterprise status from environment is_enterprise=false
+
+2026-06-11 15:24:32.91
+5d579c46
+User
+> insurance-portal@0.1.0 start
+
+2026-06-11 15:24:32.91
+5d579c46
+User
+> next start -p 5000 -H 0.0.0.0
+
+2026-06-11 15:24:33.55
+5d579c46
+User
+▲ Next.js 14.2.16
+
+2026-06-11 15:24:33.55
+5d579c46
+User
+- Network: http://0.0.0.0:5000
+
+2026-06-11 15:24:33.55
+5d579c46
+User
+- Local: http://localhost:5000
+
+2026-06-11 15:24:33.55
+5d579c46
+User
+✓ Starting...
+
+2026-06-11 15:24:33.95
+5d579c46
+User
+✓ Ready in 889ms
+
+2026-06-12 16:43:18.97
+5d579c46
+System
+system: received signal terminated
+
+2026-06-12 16:44:18.86
+5d579c46
+System
+starting up user application
+
+2026-06-12 16:44:18.86
+5d579c46
+System
+forwarding local port 5000 to external port 80 (mapped as 1104)
+
+2026-06-12 16:44:18.86
+5d579c46
+System
+metasidecar: loaded enterprise status from environment is_enterprise=false
+
+2026-06-12 16:44:20.01
+5d579c46
+User
+> insurance-portal@0.1.0 start
+
+2026-06-12 16:44:20.01
+5d579c46
+User
+> next start -p 5000 -H 0.0.0.0
+
+2026-06-12 16:44:20.55
+5d579c46
+User
+▲ Next.js 14.2.16
+
+2026-06-12 16:44:20.55
+5d579c46
+User
+- Local: http://localhost:5000
+
+2026-06-12 16:44:20.55
+5d579c46
+User
+- Network: http://0.0.0.0:5000
+
+2026-06-12 16:44:20.55
+5d579c46
+User
+✓ Starting...
+
+2026-06-12 16:44:20.94
+5d579c46
+User
+✓ Ready in 783ms
+
+2026-06-15 16:08:21.48
+5d579c46
+User
+🚀 Starting QQ renewals import for UPCOMING renewals only...
+
+2026-06-15 16:08:21.48
+5d579c46
+User
+📅 Fetching policies expiring from 2026-06-15 to 2026-10-15
+
+2026-06-15 16:08:21.68
+5d579c46
+User
+Using grant_type: password
+
+2026-06-15 16:08:21.68
+5d579c46
+User
+Refreshing QQCatalyst access token...
+
+2026-06-15 16:08:21.68
+5d579c46
+User
+Static QQCATALYST_BEARER_TOKEN returned 401 — falling back to OAuth
+
+2026-06-15 16:08:22.16
+5d579c46
+User
+QQCatalyst token refreshed successfully
+
+2026-06-15 16:08:24.73
+5d579c46
+User
+Policies LastModified response: {
+
+2026-06-15 16:08:24.73
+5d579c46
+User
+totalItems: 3103,
+
+2026-06-15 16:08:24.73
+5d579c46
+User
+pagesTotal: 7,
+
+2026-06-15 16:08:24.73
+5d579c46
+User
+isSuccess: true,
+
+2026-06-15 16:08:24.73
+5d579c46
+User
+pageNumber: 1,
+
+2026-06-15 16:08:24.73
+5d579c46
+User
+📝 Found 500 total policies from QQCatalyst
+
+Collapse
+
+Wrap
+
+Colors
+

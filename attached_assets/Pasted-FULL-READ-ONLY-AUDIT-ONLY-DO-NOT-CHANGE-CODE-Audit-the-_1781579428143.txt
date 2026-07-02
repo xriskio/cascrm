@@ -1,0 +1,209 @@
+FULL READ-ONLY AUDIT ONLY — DO NOT CHANGE CODE
+
+Audit the entire CasCRM repo before any redesign work.
+
+Rules:
+- Do NOT edit files.
+- Do NOT commit.
+- Do NOT run migrations.
+- Do NOT push schema changes.
+- Do NOT delete data.
+- Do NOT fix anything yet.
+- Only inspect, test, and report.
+
+Audit these areas:
+
+1. Project structure
+- List all app routes under /app
+- List all API routes
+- List all server actions
+- List all layouts
+- List all shared components
+- Identify duplicated or unused pages/components
+
+2. Build health
+Run:
+pnpm install
+pnpm lint
+pnpm build
+pnpm typecheck if available
+
+Report:
+- exact command
+- pass/fail
+- full error summary
+- file paths and line numbers
+- likely cause
+
+3. Runtime health
+Run the app locally.
+Open and test these routes:
+/
+/dashboard
+/leads
+/clients
+/policies
+/renewals
+/renewals/import
+/submissions
+/quotes
+/tasks
+/activities
+/call-log
+/reports/pipeline
+/reports/production
+/admin/users
+/markets
+/integrations
+/settings
+
+Report:
+- route exists or 404
+- loads or crashes
+- console errors
+- server errors
+- missing data
+- broken links
+
+4. Database/schema audit
+Compare:
+- shared/schema.ts
+- SQL files in repo
+- actual Supabase/Postgres database schema
+
+Report:
+- tables defined in code but missing in DB
+- tables in DB but not in code
+- columns selected by app but missing in DB
+- columns in DB but unused
+- duplicate/overlapping columns
+- unsafe migrations or conflicting SQL files
+
+Do not run db:push.
+Do not run migrations.
+
+5. Supabase/auth audit
+Check:
+- auth client setup
+- middleware
+- role-based access
+- service role usage
+- public anon key usage
+- redirects/login behavior
+
+Report:
+- any exposed service role key risk
+- auth loops
+- missing protected routes
+- pages that should require login but do not
+
+6. CRM module audit
+For each module, report status:
+- Leads
+- Clients
+- Policies
+- Renewals
+- Submissions
+- Quotes
+- Tasks
+- Activities
+- Call Log
+- Service Requests
+- Carrier Contacts
+- Users/Roles
+- QQCatalyst Integration
+
+For each:
+- route exists?
+- table exists?
+- server action exists?
+- create works?
+- edit works?
+- list works?
+- detail page works?
+- delete/archive exists?
+- import/export exists?
+
+7. Data integrity audit
+Check for:
+- duplicate tracking numbers
+- null required fields
+- broken foreign keys
+- orphan records
+- renewals without clients
+- submissions without clients
+- leads without contact info
+- tasks without owner/due date
+- bad timestamps
+- enum/status mismatch
+
+Read-only SQL only.
+
+8. AI readiness audit
+Identify what data DejavÜ can safely access:
+- dashboard KPIs
+- renewals
+- submissions
+- clients
+- leads
+- policies
+- tasks
+- call logs
+- production
+- commissions
+
+Report what is:
+- ready now
+- partially ready
+- missing
+- unsafe to expose to AI
+
+9. Alert readiness audit
+Check if the app can support alerts for:
+- overdue renewals
+- upcoming expirations
+- stale submissions
+- missing documents
+- leads not contacted
+- clients not contacted in 60 days
+- tasks due today
+- high premium opportunity
+
+10. UI/layout audit
+Identify:
+- current shell/layout files
+- sidebar source
+- top nav source
+- dashboard source
+- duplicated menu items
+- mobile responsiveness issues
+- dark/light theme conflicts
+- where the new DejavÜ dashboard should be inserted
+
+11. Security audit
+Check:
+- env var usage
+- API routes using service role
+- unauthenticated mutations
+- SQL injection risk
+- unsafe file uploads
+- exposed secrets
+- missing validation
+- CORS issues
+
+12. Final report format
+Return one clear report with:
+
+A. Executive summary
+B. What exists today
+C. What is missing
+D. Confirmed bugs/errors
+E. Database/schema mismatches
+F. Broken routes
+G. AI/alert readiness
+H. Security concerns
+I. Recommended fix order
+J. “Safe to redesign?” yes/no
+K. Exact next-step implementation plan
+
+Do not fix anything until I approve.

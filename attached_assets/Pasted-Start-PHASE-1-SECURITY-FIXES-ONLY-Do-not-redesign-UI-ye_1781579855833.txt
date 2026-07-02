@@ -1,0 +1,78 @@
+Start PHASE 1 SECURITY FIXES ONLY.
+
+Do not redesign UI yet.
+Do not add new features.
+Do not run destructive migrations.
+Do not delete data.
+
+Fix in this order:
+
+1. Protect API routes
+- Remove middleware skip for /api.
+- Require authenticated Supabase user for all private CRM API routes.
+- Only allow public routes if explicitly listed.
+- Add a shared requireAuth / requireRole helper.
+
+2. Remove hardcoded admin role
+- Stop assigning every user admin.
+- Read role from database/profile/claims.
+- Default unknown users to least-privileged role.
+- Admin-only actions must require admin role.
+
+3. Lock service role usage
+- Service role client must only run server-side.
+- Every API route using service role must first verify authenticated user and required role.
+- User management routes must be admin-only.
+
+4. Fix QQCatalyst OAuth token exposure
+- Tokens must never appear in URL query params.
+- Store token server-side only.
+- Redirect back with clean success/error status only.
+- Remove token logging.
+
+5. Fix missing critical tables safely
+- Compare shared/schema.ts to actual DB.
+- Create only missing non-destructive tables needed by the app:
+  users/profiles
+  policies
+  notifications
+  any other missing tables identified in AUDIT_REPORT.md
+- Do not drop or rename anything.
+- Do not overwrite existing data.
+
+6. Enable safe RLS plan
+- Do not blindly enable RLS if it breaks app.
+- Create a written RLS policy plan first.
+- Apply only basic authenticated-user read/write policies if safe.
+- Admin tables must be admin-only.
+
+7. Fix Tailwind asset 404 / login styling
+- Find why CSS assets return 404.
+- Fix Tailwind/global CSS loading.
+- Verify login page renders styled.
+
+8. Build health
+- Add/fix ESLint config.
+- Stop ignoring TypeScript errors if possible.
+- Run:
+  pnpm lint
+  pnpm build
+- Report remaining errors before moving forward.
+
+Verification required:
+- Login works
+- Dashboard loads
+- API routes reject unauthenticated users
+- Admin routes reject non-admin users
+- QQCatalyst import still works
+- No tokens visible in browser URL
+- No secrets exposed client-side
+
+After done, return:
+- git diff --stat
+- files changed
+- migrations/SQL added
+- auth test results
+- API protection test results
+- build/lint output
+- remaining issues

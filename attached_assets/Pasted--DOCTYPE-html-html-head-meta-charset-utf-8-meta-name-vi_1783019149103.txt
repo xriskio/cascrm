@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Getting Started</title>
+    <link href="/Content/bootstrap.css" rel="stylesheet"/>
+<link href="/Content/site.css" rel="stylesheet"/>
+
+    <script src="/Scripts/modernizr-2.8.3.js"></script>
+
+</head>
+<body>
+    <div class="navbar navbar-fixed-top navbar-inverse">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                <a href="/">
+                    <img alt="QQCatalyst logo" src="/content/images/QQCatalyst-Color_Dark_1-CMYK.png" style="width:150px;float: left;top: 15px;position: relative;" />
+                </a>
+            </div>
+            <div class="navbar-collapse collapse">
+                <ul class="nav navbar-nav">
+                    <li><a href="/">Getting Started</a></li>
+                    <li><a href="/Home/HelpfulLinks">Helpful Links</a></li>
+                    <li><a href="/Home/Security">Security</a></li>
+                    <li><a href="/Home/Authentication">Authentication</a></li>
+                    <li><a href="/Help">Technical Documentation</a></li>
+                    <li><a href="/Home/WorkWithUs">Work With Us</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="container body-content">
+        
+<div id="gettingStartedBody" class="content-div">
+    <h2>Getting Started With the QQCatalyst API</h2>
+    <p>
+        The QQCatalyst API allows developers to build apps that integrate with QQCatalyst and securely access Catalyst data via our application services. If you would like to integrate with Catalyst, we have everything you need right here. To get started with Catalyst API integration, please contact our API team via <a href="mailto:OrangePartnerProgram@vertafore.com">email</a>. We’ll then talk with you about becoming an API partner.
+    </p>
+    <p>
+        In order to interact with the Catalyst API, you will need to register with QQ Solutions as an API partner. After successfully registering, we will provide you with security tokens and credentials for use during authentication, as documented in the security section of this site. Subsequently, each of your insurance agency customers will need to work with you directly to allow your app to access to their individual Catalyst accounts.
+    </p>
+    <p>
+        Once you have registered as an API partner, you can <a href="https://tools.qqcatalyst.com/ApiSample/QQOauthApiClient.zip" target="_blank">download</a> our sample application and view our detailed API documentation. We will also set you with a sandbox Catalyst account (for a nominal annual fee) and help you bring your product to life.
+    </p>
+    <h2>Release Updates and Additions</h2>
+    <div class="updates-template">
+            <h3>Version 6.0.2 Highlights</h3>
+            <ul class="methods">
+                    <li>
+                        <div class="service-name">Enterprise</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-enterprise-personaldrivers_pageNumber_modifiedStartDate_modifiedEndDate_pageSize">Enterprise Personal Drivers  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to get paginated personal auto driver details for all policies within a last-modified date range, ordered by tenant Id.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-enterprise-personalvehicles_pageNumber_modifiedStartDate_modifiedEndDate_pageSize">Enterprise Personal Vehicles  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to get paginated personal auto vehicle details for all policies within a last-modified date range, ordered by tenant Id.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-enterprise-commercialdrivers_pageNumber_modifiedStartDate_modifiedEndDate_pageSize">Enterprise Commercial Drivers  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to get paginated commercial auto driver details for all policies within a last-modified date range, ordered by tenant Id.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-enterprise-commercialvehicles_pageNumber_modifiedStartDate_modifiedEndDate_pageSize">Enterprise Commercial Vehicles  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to get paginated commercial auto vehicle details for all policies within a last-modified date range, ordered by tenant Id.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+            </ul>
+            <h3>Version 5.1.32 Highlights</h3>
+            <ul class="methods">
+                    <li>
+                        <div class="service-name">Personal Auto Driver</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/PUT-v1-Policies-Details-PersonalAuto-Drivers-DriverCreate">Add Personal Auto Driver  <b>PUT</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to create a Personal Auto Driver.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-Details-policyDetailID-PersonalAuto-Drivers-GetAllDriverDetails">Personal Auto Drivers  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint for getting the list of all Personal Auto Driver details based on policyDetailId.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="service-name">Personal Auto Vehicles</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/PUT-v1-Policies-Details-PersonalAuto-Vehicles-VehicleCreate">Add Personal Auto Vehicle  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to create a Personal Auto Vehicle.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-Details-policyDetailID-PersonalAuto-Vehicles-GetVehiclesByPolicyDetailID">Personal Auto Vehicles  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint for getting the list of all Personal Auto Vehicle details based on policyDetailId.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="service-name">Customers</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/PUT-v1-Customers-CustomerID-UpdateCustomerSource-CustomerSourceID">Update CustomerSource  <b>PUT</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to update CustomerSourceId for a customer.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Contacts-LastModifiedCreated_startDate_endDate_pageNumber_pageSize">Customer LastModifiedCreated  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Updated the endpoint to return CustomerSource details along with the list of customers.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="service-name">Acord Forms</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-ACORDForms-acordFormID-Download">Download Acord Form  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to download the Acord Form file content based on Acord Form ID.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+            </ul>
+            <h3>Version 5.1.16 Highlights</h3>
+            <ul class="methods">
+                    <li>
+                        <div class="service-name">Commercial Auto Drivers</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-Details-policyDetailID-CommercialAuto-Drivers">Commercial Auto Drivers  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Provides a new method for getting a list of drivers for a Commercial Auto policy detail.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="service-name">Policies</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-PolicySummaryForApi_policyID">PolicySummaryForApi  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Updated endpoint to return a list of Policy Agency Fees along with policy summary info details.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-LastModifiedCreated_startDate_endDate_pageNumber_pageSize">LastModifiedCreated  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Updated endpoint to return a list of Policy Agency Fees along with modified policies given a date range with paging.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="service-name">Policies Info</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-policyID-PolicyInfo">PolicyInfo  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Updated endpoint to return a list of Policy Agency Fees along with basic policy info including agent and CSR.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+            </ul>
+            <h3>Version 5.1.12 Highlights</h3>
+            <ul class="methods">
+                    <li>
+                        <div class="service-name">Policy Premium</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-policyID-Premium">Policy Premium  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to get the Policy Premium of a policy by Policy ID.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/POST-v1-Policies-policyID-Premium">Add or Update Policy Premium  <b>POST</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to add or update the Policy Premium of a policy.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="service-name">Policies</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-PolicySummaryForApi_policyID">PolicySummaryForApi  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Updated endpoint to return a list of ProducerIDs along with policy summary info details.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-LastModifiedCreated_startDate_endDate_pageNumber_pageSize">LastModifiedCreated  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Updated endpoint to return a list of ProducerIDs along with modified policies given a date range with paging.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="service-name">PoliciesInfo</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-policyID-PolicyInfo">PolicyInfo  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Updated endpoint to return a list of ProducerIDs along with basic policy info including agent and CSR.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+            </ul>
+            <h3>Version 5.1.7 Highlights</h3>
+            <ul class="methods">
+                    <li>
+                        <div class="service-name">Policies</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-ContractorsUnderwriting-policyId-GetContractorsUnderwriting">Contractors Underwriting  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to get the Contractors Underwritings of a policy by Policy Id.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/POST-v1-ContractorsUnderwriting-policyId-UpsertContractorsUnderwriting">Add or Update Contractors Underwriting  <b>POST</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to add or update the Contractors Underwritings of a policy.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-ExtendedPolicyInfo_policyId">Extended PolicyInfo  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to get the Extended PolicyInfo of a policy by Policy Id.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/POST-v1-ExtendedPolicyInfo-UpdateExtendedPolicyInfo">Update Extended PolicyInfo  <b>POST</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to add or update the Extended PolicyInfo of a policy.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-GLUnderwriting-policyId-GetGLUnderwriting">General Liability Underwriting  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to get the General Liability Underwritings of a policy by Policy Id.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/POST-v1-GLUnderwriting-policyId-UpsertGLUnderwriting">Add or Update General Liability Underwriting  <b>POST</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to add or update the General Liability Underwritings of a policy.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-policyId-NamedInsured">Policy NamedInsured  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to get the Policy NamedInsured by Policy Id.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/POST-v1-Policies-policyId-NamedInsured">Update Policy NamedInsured  <b>POST</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to update the Policy NamedInsured.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/POST-v1-Policies-policyId-ResetToDefaultNamedInsured">Reset Policy NamedInsured  <b>POST</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to reset the Policy NameInsured to default based on customer name.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/DELETE-v1-Policies-policyId-DeleteNamedInsured_policyNamedInsuredId">Policy NamedInsured  <b>DELETE</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to delete the Policy NameInsured.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-PaymentPlan_policyId">Policy Payment Plan Info  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to get the Policy Payment Plan Info by Policy Id.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/POST-v1-PaymentPlan-UpdatePaymentPlanInfo">Update Policy Payment Plan Info  <b>POST</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to update the Policy Payment Plan Info.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/POST-v1-Policies-UpdatePolicyAttachment">Update Policy Attachment  <b>POST</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to update the Policy Attachment.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/DELETE-v1-Policies-DeletePolicyAttachment_attachmentId">Policy Attachment  <b>DELETE</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to delete the Policy Attachment.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-policyId-GetBinderInfo">Policy Binder Info  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to get the Policy Binder Info by Policy Id.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/POST-v1-Policies-PolicyId-UpdateBinderInfo">Update Policy Binder Info  <b>POST</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to update the Policy Binder Info.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-PolicyCommProductsCompletedOperationsUnderwriting-policyId-GetPolicyCommProductsCompletedOperationsUnderwriting">Policy Comm Products CompletedOperations  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to get the Policy Comm Products CompletedOperations Underwriting by Policy ID.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/POST-v1-PolicyCommProductsCompletedOperationsUnderwriting-policyId-UpsertPolicyCommProductsCompletedOperationsUnderwriting">Add or Update Policy Comm Products CompletedOperations Underwriting.  <b>POST</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to add or update the General Liability Underwritings of a policy.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-GetPolicyForm_formId">PolicyForms  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to get the PolicyForms by Policy Id.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/POST-v1-Policies-UpdatePolicyForms">Update PolicyForm  <b>POST</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to update the PolicyForm.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/DELETE-v1-Policies-DeletePolicyForm_formId">PolicyForm  <b>DELETE</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to delete the PolicyForm.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-PriorPolicyInfo_policyId">Prior Policy Info  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to get the Prior Policy Info by Policy Id.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/POST-v1-PriorPolicyInfo-UpdatePriorPolicyInfo">Update Prior Policy Info  <b>POST</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to update the Prior Policy Info.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/POST-v1-Policies-UpdateUWQuestion">Update Policy Underwriting Questions  <b>POST</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to update the Policy Underwriting Questions.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/DELETE-v1-Policies-DeleteUWQuestion_questionId">Policy Underwriting Questions  <b>DELETE</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to delete the Policy Underwriting Questions.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+            </ul>
+            <h3>Version 5.1.6 Highlights</h3>
+            <ul class="methods">
+                    <li>
+                        <div class="service-name">Carriers</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Carriers-GetAllCarriersWithParentCarrier">GetAllCarriersWithParentCarrier  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to get the list of all the Carries along with thier Parent Carrier information.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+            </ul>
+            <h3>Version 5.0.7 Highlights</h3>
+            <ul class="methods">
+                    <li>
+                        <div class="service-name">Locations</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Locations-UserLocationsV2">UserLocationsV2  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint to get the current user's list of locations and their correspodning default state codes. This is an improved and efficient version for UserLocations endpoint.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Locations-locationID">LocationInfo  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Updated endpoint to return address details such as street, city, state and zip.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+            </ul>
+            <h3>Version 5.0.5 Highlights</h3>
+            <ul class="methods">
+                    <li>
+                        <div class="service-name">PoliciesInfo</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-policyID-PolicyInfo">PolicyInfo  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Increased the threshold to 120 requests per minute.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+            </ul>
+            <h3>Version 5.0.1 Highlights</h3>
+            <ul class="methods">
+                    <li>
+                        <div class="service-name">Contacts</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/PUT-v1-Contacts">Contacts  <b>PUT</b><br /></a>
+                                    <div class="method-desc">
+                                        Added the ability to declare Agent and CSR IDs. New integer parameters: AgentId, CSRId.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="service-name">Policies</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/PUT-v1-Policies">Policies  <b>PUT</b><br /></a>
+                                    <div class="method-desc">
+                                        Added the ability to declare Producers and Policy Source. New parameters: PolicySourceID, PolicySourceDetails, and Producers.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+            </ul>
+            <h3>Version 4.94 Highlights</h3>
+            <ul class="methods">
+                    <li>
+                        <div class="service-name">Contacts</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/PUT-v1-Contacts">Contacts  <b>PUT</b><br /></a>
+                                    <div class="method-desc">
+                                        Added the ability to declare Agent and CSR IDs. New integer parameters: AgentId, CSRId.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="service-name">Policies</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/PUT-v1-Policies">Policies  <b>PUT</b><br /></a>
+                                    <div class="method-desc">
+                                        Added the ability to declare Producers and Policy Source. New parameters: PolicySourceID, PolicySourceDetails, and Producers.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+            </ul>
+            <h3>Version 4.57 Highlights</h3>
+            <ul class="methods">
+                    <li>
+                        <div class="service-name">Policies</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/PUT-v1-Policies">Policies  <b>PUT</b><br /></a>
+                                    <div class="method-desc">
+                                        Added The ability to declare Agent and CSR IDs. New integer parameters: AgentId, CSRId.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+            </ul>
+            <h3>Version 4.43 Highlights</h3>
+            <ul class="methods">
+                    <li>
+                        <div class="service-name">Billing</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Billing-LastModifiedCreated_startDate_endDate_pageNumber_pageSize">BillingLastModifiedCreated  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint for getting customer billing information for a specific date range with paging. Available query string parameters: startDate, endDate, pageNumber, pageSize.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+            </ul>
+            <h3>Version 4.39 Highlights</h3>
+            <ul class="methods">
+                    <li>
+                        <div class="service-name">Invoices</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Locations-locationId-Invoices-invoiceNo">Invoices  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint for getting invoice information with billing details.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+            </ul>
+            <h3>Version 4.37 Highlights</h3>
+            <ul class="methods">
+                    <li>
+                        <div class="service-name">Contacts</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Contacts-contactId-ContactSummaryDTO">ContactSummaryDTO  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint for getting contact summary info for a single contact.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="service-name">Policies Billing</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-policyId-Contacts-contactId-Billing-Customer_numDaysPrior">Customer  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Changed the return type of this endpoint to include additional information. For payments the endpoint now returns user id of the person who collected the payment, location id, and payment type.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+            </ul>
+            <h3>Version 4.30 Highlights</h3>
+            <ul class="methods">
+                    <li>
+                        <div class="service-name">Contacts Billing</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Customers-contactId-Billing-CompanyCommission_numDaysPrior">CompanyCommission  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint for getting company commission billing information for a customer.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Customers-contactId-Billing-CompanyPremium_numDaysPrior">CompanyPremium  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint for getting company premium billing information for a customer.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Customers-contactId-Billing-Customer_numDaysPrior">Customer  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint for getting customer billing information for a customer.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Customers-contactId-Billing-FinancePremium_numDaysPrior">FinancePremium  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint for getting finance premium billing information for a customer.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Customers-contactId-Billing-ProducerCommission_numDaysPrior">ProducerCommission  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint for getting producer commission billing information for a customer.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="service-name">NonCustomers Billing</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-NonCustomers-contactId-Billing-CompanyCommission_numDaysPrior">CompanyCommission  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint for getting company commission billing information for a noncustomer. This endpoint is available for carriers, MGAs and prospects.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-NonCustomers-contactId-Billing-CompanyPremium_numDaysPrior">CompanyPremium  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint for getting company premium billing information for a noncustomer. This endpoint is available for carriers, MGAs and prospects.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-NonCustomers-contactId-Billing-Customer_numDaysPrior">Customer  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint for getting customer billing information for a noncustomer. This endpoint is available for prospects.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-NonCustomers-contactId-Billing-FinancePremium_numDaysPrior">FinancePremium  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint for getting finance premium billing information for a noncustomer. This endpoint is available for finance companies and prospects.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-NonCustomers-contactId-Billing-ProducerCommission_numDaysPrior">ProducerCommission  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint for getting producer commission billing information for a noncustomer. This endpoint is available for employees and prospects.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="service-name">Policies Billing</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-policyId-Contacts-contactId-Billing-CompanyCommission_numDaysPrior">CompanyCommission  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint for getting company commission billing information for a policy.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-policyId-Contacts-contactId-Billing-CompanyPremium_numDaysPrior">CompanyPremium  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint for getting company premium billing information for a policy.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-policyId-Contacts-contactId-Billing-Customer_numDaysPrior">Customer  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint for getting customer billing information for a policy.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-policyId-Contacts-contactId-Billing-FinancePremium_numDaysPrior">FinancePremium  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint for getting finance premium billing information for a policy.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-policyId-Contacts-contactId-Billing-ProducerCommission_numDaysPrior">ProducerCommission  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint for getting producer commission billing information for a policy.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+            </ul>
+            <h3>Version 4.28 Highlights</h3>
+            <ul class="methods">
+                    <li>
+                        <div class="service-name">Policies</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-policyID-PolicyInfo">Policy Info  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Updated endpoint to return additional 'CreatedBy' property
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-policyId-Adjustments">Adjustments  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a new endpoint for getting a list of adjustments for a policy.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+            </ul>
+            <h3>Version 3.10 Highlights</h3>
+            <ul class="methods">
+                    <li>
+                        <div class="service-name">Throttling technologies have been added to the QQCatalyst API. After this release, if a third party partner attempts to make more than 60 calls in one minute to the same endpoint for the same QQID/Tenant the partner will receive a 401 - Unauthorized response with a message body of &#39;You have exceeded the maximum allowed attempts for this endpoint on the QQCatalyst API for this QQID/tenant. Maximum admitted 60 requests per Minute&#39;</div>
+                        <ul>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="service-name">Contacts</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Customers-customerID-CustomerDetailSummary">Customer Detail Summary  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Provides a new method for getting a summary of detail information about a customer.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-CommercialCustomers-parentEntityID-BusinessContacts">Business Contacts  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Provides a new method for getting the business contacts for a commercial customer.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-PersonalCustomers-parentEntityID-AdditionalContacts">Additional Contacts  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Provides a new method for getting the additional contacts for a personal customer.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Customers-customerID-Employers">Employers  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Provides a new method for getting the employers list for a customer.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="service-name">Policies</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-PolicySummaryForApi_policyID">Policy Summary Details  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Provides a new method for getting a summary of detail information about a policy.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-policyID-GeneralLocations_pageNumber_pageSize">Policy General Locations  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Provides a new method for getting a list of the general locations for a policy.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-Details-policyDetailID-PersonalAuto-DriverList">Personal Auto Policy Details Drivers List  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Provides a new method for getting a list of drivers for a Personal Auto policy detail.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-Details-PersonalAuto-Drivers-driverID">Personal Auto Policy Details Driver Details  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Provides a new method for getting a specific driver's details on a Personal Auto policy detail.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-Details-policyDetailID-PersonalAuto-LiabilityCoverages">Personal Auto Policy Details Liability Coverages List  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Provides a new method for getting a list of liability coverages on a Personal Auto policy detail.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-Details-PersonalAuto-Vehicles-vehicleID-PhysicalCoverages">Personal Auto Policy Details Physical Damages List  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Provides a new method for getting a list of phsyical damages on a specific vehicle on a Personal Auto policy detail.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+            </ul>
+            <h3>Version 3.8 Highlights</h3>
+            <ul class="methods">
+                    <li>
+                        <div class="service-name">Search</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/POST-v1-Search-PoliciesWithDates">Search Policies With Dates  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Provide a new method to perform advanced searches against policies including using Effective and Expiration date ranges in the query
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="service-name">Contacts</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Contacts-contactID-AccountInfo">Account Info  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Provide a new method to get the Account Info details the assigned including Agent and CSR for a Contact
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="service-name">Policies</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-policyID-PolicyInfo">Policy Info  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Provide a new method to get the Basic Policy Info including Agent and CSR
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-Details-policyDetailID-CommercialAuto-Vehicles">Commercial Auto Vehicles  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Get a list of vehicles on a Commercial Auto Policy Details
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-Details-policyDetailID-Homeowners-Locations">Homeowners Locations  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Get a list of locations on a Homeowners Policy Details
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-Details-policyDetailID-Homeowners-Locations">Personal Auto Vehicles  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Get a list of vehicles on a Personal Auto Policy Details
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+            </ul>
+            <h3>Version 3.7 Highlights</h3>
+            <ul class="methods">
+                    <li>
+                        <div class="service-name">The technology used to serve our Catalyst APIs has been upgraded from WCF to the Microsoft WebAPI architecture built of the MVC platform. This provides a more efficient and customizable system and combines the best of both architectures. All existing API methods have been configured to use new, easier to configure signatures that would allow future versions of the same method to exist while the old ones remain. Our goal was to maintain 100% backwards compatibility with the existing APIs and their respected URLs to minimize or eliminate impact to 3rd party consumers.</div>
+                        <ul>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="service-name">Use of the QQCatalyst API Test Harness tool has been deprecated.</div>
+                        <ul>
+                                <li>
+                                    <div class="method-desc">
+                                        Developers can log into their own test tenants using <a href="https://app.qqcatalyst.com/apideveloper">https://app.qqcatalyst.com/apideveloper</a> and run API tests without having to know their bearer token, this functionality replaces the QQCatalyst API Test Harness.
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="method-desc">
+                                        New functionality has been added to allow developers to directly test API methods on <a href="http://api.qqcatalyst.com/Help">http://api.qqcatalyst.com/Help</a>. A "Test this API" button in the lower right hand corner of the screen of each API method, will allow developers to enter the requested parameters and send the request. An encrypted bearer token is required to test methods using this tool. Bearer token can be retrieved from <a href="https://app.qqcatalyst.com/apideveloper">https://app.qqcatalyst.com/apideveloper</a>
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="service-name">Added / Modified API Methods</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name">Customers  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Added a parameter to the method used to get Customer Details to indicate if the user wants all the details including tasks/notes/files/ACORDs
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Contacts-contactID-Addresses">Contact Addresses  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Return a list of addresses for a contact.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Contacts-contactID-XDates">Contact XDates  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Return a list of XDates for a contact.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+            </ul>
+            <h3>Version 3.6 Highlights</h3>
+            <ul class="methods">
+                    <li>
+                        <div class="service-name">Contacts - Employees</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help#EmployeeShifts">Employee Shifts  <b></b><br /></a>
+                                    <div class="method-desc">
+                                        Provide a way for getting and updating Employee Shifts, found in the employee's user preferences tab in QQCatalyst.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help#Employees">Employee Details  <b></b><br /></a>
+                                    <div class="method-desc">
+                                        Provide a way to get an employee's User Details
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+            </ul>
+                <h4>Updates beyond this point refer to the old API format. Refer to <a href="/Help">Technical Documentation</a> for the new method format and layout. </h4>
+                <hr />
+            <h3>Version 3.5 Highlights</h3>
+            <ul class="methods">
+                    <li>
+                        <div class="service-name">Contacts</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name">Vendor/{vendorID}  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Get the full entity details for a Vendor type Business
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+            </ul>
+            <h3>Version 3.4 Highlights</h3>
+            <ul class="methods">
+                    <li>
+                        <div class="service-name">Contacts</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Contacts-LastModifiedCreated_startDate_endDate_pageNumber_pageSize">Contacts By Date Modified or Created with Pagination  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                            <div class="query-string-params">
+                                                Available query string parameters: startDate, endDate, pageNumber, pageSize <br />
+                                            </div>
+                                        Use this method to get a list of contacts that have been modified or created for a specific data range. This is an extension of a method that already exists but it contains additional parameters to include paging. If you are using the old method and are experiencing issues please adjust your system to use the new, paged result set. By default the results are paged at 100 records and the max requested page count is 500.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Contacts-contactID-Tasks_pageNumber_pageSize_orderBy_orderDirection">Contact Tasks  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                            <div class="query-string-params">
+                                                Available query string parameters: pageNumber, pageSize, orderBy, orderDirection <br />
+                                            </div>
+                                        Use this method to get a list of tasks associated to a contact. This is not the employee assigned to the contact.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Employees-employeeID-Tasks_pageNumber_pageSize_orderBy_orderDirection">Employee Tasks  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                            <div class="query-string-params">
+                                                Available query string parameters: pageNumber, pageSize, orderBy, orderDirection <br />
+                                            </div>
+                                        Use this method to get a list of tasks associated to an Employee.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/POST-v1-Tasks-taskId-MarkComplete">Mark Task Complete  <b>POST</b><br /></a>
+                                    <div class="method-desc">
+                                        Use this method to update a task to completed status.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/POST-v1-Tasks-UpdateProgress">Update Task Progress  <b>POST</b><br /></a>
+                                    <div class="method-desc">
+                                        Use this method to update a task. TaskDTO properties ID, Complete (percentage), Status and ReminderDate(Optional) should be filled. Status= Not Started, Waiting, In Progress, Deferred, Completed
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Contacts-contactID-Notes_pageNumber_pageSize_orderBy_orderDirection">Contact Notes  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                            <div class="query-string-params">
+                                                Available query string parameters: pageNumber, pageSize, orderBy, orderDirection <br />
+                                            </div>
+                                        Use this method to get a list of notes associated to a contact
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="service-name">Policies</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-LastModifiedCreated_startDate_endDate_pageNumber_pageSize">Policies By Date Modified or Created with Pagination  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                            <div class="query-string-params">
+                                                Available query string parameters: startDate, endDate, pageNumber, pageSize <br />
+                                            </div>
+                                        Get a list of modified policies given a date range with paging. This is an extension of a method that already exists but it contains additional parameters to include paging. If you are using the old method and are experiencing issues please adjust your system to use the new, paged result set. By default the results are paged at 100 records and the max requested page count is 500.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Policies-policyId-DownPayment">Policy DownPayment  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                        Get the down payment information for a policy.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help#CommInlandMarineAdditionalInterests">Commercial Inland Marine Policies  <b></b><br /></a>
+                                    <div class="method-desc">
+                                        Various methods will be found here to read and manipulate the Policy Detail sections of a Commercial Inland Marine Policies. Some methods will be found without the {policyDetailID} parameter. These methods also cover policies with the Equipment Floater and Contractor"s Equipment Floater lines of business.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help#PersonalInlandMarineAdditionalInterests">Personal Inland Marine Policies  <b></b><br /></a>
+                                    <div class="method-desc">
+                                        Various methods will be found here to read and manipulate the Policy Detail sections of a Personal Inland Marine Policy. Some methods will be found without the {policyDetailID} parameter.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="service-name">Files</div>
+                        <ul>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Files-FilesByPolicy_contactid_policyid_dlFileType_pageNumber_pageSize">Policy Files  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                            <div class="query-string-params">
+                                                Available query string parameters: downloadAs, pageNumber, pageSize <br />
+                                            </div>
+                                        Get a list of files associated to a Policy ID, alternatively you can request the byte[] of the file with "downloadAs"= None, Thumbnail, Original. This is an extension of a method that already exists but it contains additional parameters to include paging. If you are using the old method and are experiencing issues please adjust your system to use the new, paged result set.
+                                    </div>
+                                </li>
+                                <li>
+                                        <a class="method-name" href="/Help/Api/GET-v1-Files-FilesByContact_contactid_dlFileType_pageNumber_pageSize">Contact Files  <b>GET</b><br /></a>
+                                    <div class="method-desc">
+                                            <div class="query-string-params">
+                                                Available query string parameters: downloadAs, pageNumber, pageSize <br />
+                                            </div>
+                                        Get a list of files associated to a Contact ID, alternatively you can request the byte[] of the file with "downloadAs"= None, Thumbnail, Original. This is an extension of a method that already exists but it contains additional parameters to include paging. If you are using the old method and are experiencing issues please adjust your system to use the new, paged result set.
+                                    </div>
+                                </li>
+                        </ul>
+                    </li>
+            </ul>
+    </div>
+    <div class="updates-container"></div>
+</div>
+
+    
+        <hr />
+        <footer>
+            <p>&copy; 2026 - QQ Catalyst API <a href='https://static.qqcatalyst.com/privacy.html' style="float:right" target="_blank">Privacy Policy</a></p>
+        </footer>
+    </div>
+
+    <script src="/Scripts/jquery-1.10.2.js"></script>
+
+    <script src="/Scripts/respond.js"></script>
+
+    
+</body>
+</html>
+<

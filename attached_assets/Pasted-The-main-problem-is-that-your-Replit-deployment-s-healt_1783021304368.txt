@@ -1,0 +1,53 @@
+The main problem is that your Replit deployment's health checks are failing (connection refused or HTTP 500 on http://127.0.0.1:1104/). This is a very common Replit issue, especially with Node.js/Express apps during/after migration or config changes.
+Quick Diagnosis
+
+Connection refused: Your Express server isn't starting/listening at all (crashes early, missing deps, env issues, or wrong port binding).
+Status 500: Server starts but crashes or returns errors on the root / route that the health checker hits.
+Port 1104: This is an internal Replit-mapped port for health checks / proxying. Your app doesn't need to listen on it directly — Replit forwards from your actual port (usually defined via PORT env var or .replit config).
+QQCATALYST_BEARER_TOKEN 401: Secondary issue. Your static token for the QQCatalyst (Vertafore) insurance API is invalid/expired. The app falls back to OAuth, which may be slower or failing in some flows. Not causing the healthcheck crashes but could break insurance quoting features.
+
+Fixes (Step-by-Step)
+
+Verify Server Binding (Most Common Fix)
+In your main server file (likely server/index.ts or similar):TypeScriptconst PORT = process.env.PORT || 3000;  // Replit provides PORT
+app.listen(PORT, '0.0.0.0', () => {  // MUST be 0.0.0.0, not 127.0.0.1 or localhost
+  console.log(`Server running on port ${PORT}`);
+});
+Replit requires 0.0.0.0 for deployments.
+Add robust error logging in your root route (app.get('/', ...)).
+
+Check .replit Config
+Show hidden files and open/edit .replit (at project root). It should look something like:textrun = "npm run start"  # or your build + start command
+
+[[ports]]
+localPort = 3000
+externalPort = 80
+For production, keep only one primary port mapped to external 80.
+Replit may auto-inject entries — clean extras if health checks target the wrong port.
+
+Startup / Build Issues
+Run npm run build (or equivalent) locally/in Replit shell and fix any TS/esbuild errors.
+Ensure npm start (or node dist/server/index.js) runs a long-lived process.
+Check for missing env vars (especially DATABASE_URL for Neon, OpenAI keys, etc.) — these often cause silent crashes.
+Test in Replit shell: npm start and curl http://localhost:3000 (or your port).
+
+QQCatalyst Token
+Regenerate the bearer token in your QQCatalyst dashboard (app.qqcatalyst.com/apideveloper).
+Store it as a Replit Secret (not hardcoded).
+Update code to handle OAuth fallback gracefully or prefer OAuth flow for reliability.
+
+Redeploy / Test
+Stop any running deployment.
+Clear caches if possible.
+Deploy again (Autoscale or Reserved VM).
+Monitor logs for startup errors, not just healthchecks.
+
+
+Next Steps for Migration
+Since you're moving off Replit anyway (to Railway/Render/Coolify + DO), these are symptoms of Replit's finicky port/healthcheck system. On other platforms:
+
+Use process.env.PORT and 0.0.0.0.
+Set health check path to / (or a lightweight /health endpoint).
+Dockerize if using Coolify/DO for consistency.
+
+Share more details (e.g., your package.json scripts, main server file snippet, full startup logs, or .replit content) and I can give more precise commands or code fixes. We can also audit the full stack for the migration. This should get your current deployment stable in the meantime.

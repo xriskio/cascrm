@@ -1,0 +1,417 @@
+but the git is wriong, this is the git https://github.com/xriskio/cascrm
+
+6:44 PM
+🚀 REPLIT SETUP INSTRUCTIONS - CORRECTED GIT
+STEP-BY-STEP REPLIT SETUP (5 MINUTES)
+Step 1: Go to Replit
+https://replit.com
+Step 2: Create New Replit from GitHub
+Click "Create" button (top left)
+Click "Import from GitHub"
+Paste this URL:
+https://github.com/xriskio/cascrm.git
+Click "Import"
+Wait for Replit to clone the repo (30 seconds)
+OR if you already have Replit open:
+
+bash
+git clone https://github.com/xriskio/cascrm.git
+cd cascrm
+Step 3: Set Environment Secrets in Replit
+THIS IS CRITICAL - Don't skip this!
+
+Click the Tools icon (wrench icon on left sidebar)
+Click "Secrets" (lock icon)
+Add each variable by clicking "New Secret"
+Add these 9 secrets:
+
+Key: OPENAI_API_KEY
+Value: sk-proj-xxxxxxxxxxxxxxxxxxxx
+[Add Secret]
+
+Key: OPENAI_MODEL
+Value: gpt-4o-mini
+[Add Secret]
+
+Key: QQATALYST_API_KEY
+Value: xxxxxxxxxxxxxxxxxxxx
+[Add Secret]
+
+Key: QQATALYST_API_URL
+Value: https://api.qqatalyst.com/v1
+[Add Secret]
+
+Key: QQATALYST_WEBHOOK_SECRET
+Value: xxxxxxxxxxxxxxxxxxxx
+[Add Secret]
+
+Key: DATABASE_URL
+Value: postgresql://user:pass@host:5432/dbname
+[Add Secret]
+
+Key: SUPABASE_URL
+Value: https://xxxx.supabase.co
+[Add Secret]
+
+Key: SUPABASE_ANON_KEY
+Value: eyJhbGc...
+[Add Secret]
+
+Key: NEXT_PUBLIC_APP_URL
+Value: https://${REPLIT_SLUG}.${REPLIT_OWNER}.repl.co
+[Add Secret]
+Where to get these values:
+
+OPENAI_API_KEY: https://platform.openai.com/api-keys
+QQATALYST_API_KEY: From QQatalyst dashboard
+QQATALYST_WEBHOOK_SECRET: QQatalyst webhook settings
+DATABASE_URL: Neon PostgreSQL or Supabase
+SUPABASE_URL & KEY: Supabase project settings
+Step 4: Copy All DejavÜ Files to Your Project
+In Replit console, run:
+
+bash
+# Navigate to project
+cd cascrm
+
+# Create necessary directories
+mkdir -p src/components/layout
+mkdir -p src/components/dashboard
+mkdir -p src/components/ai
+mkdir -p src/app/api/ai/dejavu
+mkdir -p src/app/api/alerts
+mkdir -p src/app/api/qqatalyst
+mkdir -p src/app/api/webhooks/qqatalyst
+
+# Copy component files (paste content from outputs folder)
+# AppShell.tsx → src/components/layout/AppShell.tsx
+# PremiumDashboard.tsx → src/components/dashboard/PremiumDashboard.tsx
+# DejavuCopilot.tsx → src/components/ai/DejavuCopilot.tsx
+
+# Copy API routes
+# api_dejavu_route.ts → src/app/api/ai/dejavu/route.ts
+# api_alerts_route.ts → src/app/api/alerts/route.ts
+# api_qqatalyst_route.ts → src/app/api/qqatalyst/route.ts
+# api_webhooks_qqatalyst.ts → src/app/api/webhooks/qqatalyst/route.ts
+
+# Update existing files
+# globals.css - merge with existing
+# dashboard_page.tsx → src/app/dashboard/page.tsx
+# root_layout.tsx → src/app/layout.tsx
+Or manually:
+
+In Replit file explorer, create the directories above
+Copy-paste each file from the outputs folder into Replit
+Make sure file paths match exactly
+Step 5: Install Dependencies
+Click on the "Console" tab (or press Ctrl+J)
+
+Type:
+
+bash
+pnpm install
+Wait for it to finish (2-3 minutes). You should see:
+
+✓ Installed packages
+If pnpm not found:
+
+bash
+npm install -g pnpm
+pnpm install
+Step 6: Start Development Server
+In the console, type:
+
+bash
+pnpm dev
+You should see:
+
+> next dev
+ready - started server on 0.0.0.0:3000, url: http://localhost:3000
+✅ Leave this running!
+
+Step 7: Open Dashboard
+Click "Webview" button (top right)
+OR add /dashboard to the URL shown
+Full URL will be something like:
+https://cascrm-xriskio.repl.co/dashboard
+You should see the DejavÜ Premium Dashboard! 🎉
+
+✅ VERIFICATION CHECKLIST
+In Replit, verify these work:
+
+ Console shows: ready - started server on 0.0.0.0:3000
+ Webview loads dashboard
+ KPI cards display (5 cards at top)
+ Charts render (3 charts below)
+ Sidebar navigation shows all links
+ Clicking links doesn't give 404
+ DejavÜ panel visible on right (desktop only)
+ Chat input box at bottom of DejavÜ panel
+🔧 COMMON REPLIT COMMANDS
+Restart Server
+bash
+# Press Ctrl+C to stop
+# Then press up arrow to repeat last command
+pnpm dev
+View Logs
+bash
+pnpm dev 2>&1 | tee output.log
+Install New Package
+bash
+pnpm add package-name
+Lint Code
+bash
+pnpm lint
+Build for Production
+bash
+pnpm build
+Run Tests
+bash
+pnpm test
+Push to GitHub
+bash
+git add .
+git commit -m "Add DejavÜ + QQatalyst integration"
+git push origin main
+🐛 TROUBLESHOOTING IN REPLIT
+Problem: "Command not found: pnpm"
+Solution:
+
+bash
+npm install -g pnpm
+pnpm --version
+pnpm install
+Problem: "Port 3000 already in use"
+Solution:
+
+bash
+# Kill the process
+lsof -ti:3000 | xargs kill -9
+
+# Or use different port
+PORT=3001 pnpm dev
+Problem: "Module not found" errors
+Solution:
+
+bash
+rm -rf node_modules
+pnpm install
+Problem: Environment variables not working
+Solution:
+
+Make sure you added them in Tools → Secrets (NOT in a .env.local file)
+Restart the server: Ctrl+C then pnpm dev
+Verify with: echo $OPENAI_API_KEY
+Problem: Dashboard shows blank/404
+Solution:
+
+Make sure server is running (pnpm dev in console)
+Check webview URL ends with /dashboard
+Refresh the page (F5)
+Check browser console for errors (F12)
+Problem: API endpoints returning 404
+Solution:
+
+Check file paths match:
+src/app/api/qqatalyst/route.ts → /api/qqatalyst
+src/app/api/ai/dejavu/route.ts → /api/ai/dejavu
+File MUST be named route.ts (not index.ts)
+Must be in app/api/ directory
+Restart server
+Problem: Database connection error
+Solution:
+
+Verify DATABASE_URL is set in Secrets
+Test connection:
+bash
+echo $DATABASE_URL
+psql $DATABASE_URL -c "SELECT 1"
+Make sure database is accessible from Replit
+📊 MONITOR YOUR REPLIT APP
+View Real-Time Logs
+The console automatically shows all logs from pnpm dev
+
+Check CPU/Memory Usage
+Click the "Run" button → See resource meter
+
+Test API Endpoints
+Test DejavÜ AI:
+
+bash
+curl http://localhost:3000/api/ai/dejavu \
+  -X POST \
+  -H "Content-Type: application/json" \
+  -d '{"message": "What is your name?"}'
+Test QQatalyst:
+
+bash
+curl http://localhost:3000/api/qqatalyst \
+  -X POST \
+  -H "Content-Type: application/json" \
+  -d '{
+    "leadId": "test-123",
+    "name": "Test Lead",
+    "email": "test@example.com",
+    "company": "Test Company",
+    "industry": "trucking",
+    "leadValue": 5000
+  }'
+Test Alerts:
+
+bash
+curl http://localhost:3000/api/alerts
+🔑 REPLIT SECRET VARIABLES - QUICK REFERENCE
+Variable	Example	Source
+OPENAI_API_KEY	sk-proj-abc123	https://platform.openai.com/api-keys
+OPENAI_MODEL	gpt-4o-mini	Keep as is
+QQATALYST_API_KEY	xyz789	QQatalyst Dashboard
+QQATALYST_API_URL	https://api.qqatalyst.com/v1	Keep as is
+QQATALYST_WEBHOOK_SECRET	webhook-secret	QQatalyst Webhooks
+DATABASE_URL	postgresql://...	Neon or Supabase
+SUPABASE_URL	https://xxx.supabase.co	Supabase Settings
+SUPABASE_ANON_KEY	eyJhbGc...	Supabase Settings
+NEXT_PUBLIC_APP_URL	https://slug.owner.repl.co	Auto (keep as shown)
+📁 DIRECTORY STRUCTURE TO CREATE
+cascrm/
+├── src/
+│   ├── app/
+│   │   ├── api/
+│   │   │   ├── ai/
+│   │   │   │   └── dejavu/
+│   │   │   │       └── route.ts          ✨ NEW
+│   │   │   ├── alerts/
+│   │   │   │   └── route.ts              ✨ NEW
+│   │   │   ├── qqatalyst/
+│   │   │   │   └── route.ts              ✨ NEW
+│   │   │   └── webhooks/
+│   │   │       └── qqatalyst/
+│   │   │           └── route.ts          ✨ NEW
+│   │   ├── dashboard/page.tsx            ✨ UPDATE
+│   │   └── layout.tsx                    ✨ UPDATE
+│   ├── components/
+│   │   ├── layout/
+│   │   │   └── AppShell.tsx              ✨ NEW
+│   │   ├── dashboard/
+│   │   │   └── PremiumDashboard.tsx      ✨ NEW
+│   │   └── ai/
+│   │       └── DejavuCopilot.tsx         ✨ NEW
+│   └── styles/
+│       └── globals.css                   ✨ UPDATE
+├── package.json
+├── tsconfig.json
+├── next.config.js
+├── tailwind.config.js
+└── .replit (auto-created)
+🎯 TYPICAL REPLIT WORKFLOW
+Development
+bash
+# 1. Make code changes in editor
+# 2. Save file (Ctrl+S)
+# 3. Changes appear in webview immediately (hot reload)
+# 4. Check console for errors
+Test New Feature
+bash
+# 1. Write code
+# 2. Run in Replit dev server
+# 3. Test in webview
+# 4. Push to GitHub when working
+Push to GitHub
+bash
+git add .
+git commit -m "Feature: Add QQatalyst integration"
+git push origin main
+Deploy to Production
+1. GitHub push triggers Railway/Vercel
+2. Automatic deployment
+3. Check logs if issues
+🚀 SHARE YOUR APP WITH TEAM
+Your Replit app is publicly accessible:
+
+Share this URL:
+
+https://cascrm-xriskio.repl.co/dashboard
+(Your actual URL will show in Replit webview)
+
+Features:
+
+✅ Mobile responsive
+✅ Works on any device
+✅ Always online
+✅ Real-time updates
+✅ Share with teammates instantly
+📱 TEST ON MOBILE
+Get your Replit URL (webview shows it)
+Send to teammate
+Open on phone
+Verify responsive layout works
+🔐 SECURITY BEST PRACTICES IN REPLIT
+✅ DO:
+
+Use Secrets tool (not .env.local)
+Keep API keys in Secrets
+Rotate secrets periodically
+Never paste keys in code
+Commit to GitHub regularly
+❌ DON'T:
+
+Hardcode API keys in files
+Use weak/default passwords
+Leave debug logs in production
+Expose database credentials
+Commit secrets to GitHub
+📞 GET HELP IN REPLIT
+Built-in Help
+Click "Help" (?) button in Replit
+View documentation
+Check community forums
+View Replit Docs
+https://docs.replit.com
+For Next.js Issues
+https://nextjs.org/docs
+Check error messages in console
+For Our Integration
+See QQATALYST_INTEGRATION.md in outputs
+See REPLIT_QUICK_START.md for detailed help
+✨ QUICK CHECKLIST - REPLIT SETUP
+ GitHub repo https://github.com/xriskio/cascrm.git cloned to Replit
+ All 9 secrets added in Tools → Secrets
+ Directories created
+ All files copied to correct locations
+ Dependencies installed: pnpm install
+ Server running: pnpm dev
+ Webview opens without errors
+ Dashboard loads at /dashboard
+ Sidebar navigation works
+ KPI cards visible
+ Charts render
+ DejavÜ panel on right (desktop)
+ Chat input functional
+ Ready for development!
+🎉 YOU'RE DONE!
+Your premium dashboard is now running in Replit!
+
+What's next:
+
+Test all features
+Add your real database connection
+Configure QQatalyst webhooks
+Push to GitHub for CI/CD
+Deploy to Railway or Vercel when ready
+🚀 DEPLOY TO PRODUCTION (FROM REPLIT)
+Option 1: Railway (Recommended)
+Go to railway.app
+Connect GitHub repo (xriskio/cascrm)
+Add secrets (same as Replit)
+Click Deploy
+Railway auto-deploys on git push
+Option 2: Vercel
+Go to vercel.com
+Import GitHub repo (xriskio/cascrm)
+Add environment variables
+Deploy
+Auto-deploys on git push
+Keep Replit as Development Server
+Development: Use Replit
+Production: Use Railway or Vercel
+Both use same GitHub repo
+Everything is set up! You're ready to ship! 🎊

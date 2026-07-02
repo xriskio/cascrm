@@ -1,0 +1,180 @@
+CASURANCE — HUMAN READABLE LEAD DETAIL VIEW
+
+Problem:
+
+Lead data is being stored correctly, but many fields remain buried inside formData JSON.
+
+Agents should not need to read JSON.
+
+Example:
+
+Current:
+
+Developer: View Raw JSON
+{
+"formData": {
+"operations": "...",
+"annualRevenue": "...",
+"annualPayroll": "...",
+...
+}
+}
+
+Desired:
+
+General Liability Details
+
+Operations
+5 EMPLOYEES, UNARMED ...
+
+Annual Revenue
+$120,000
+
+Annual Payroll
+$9,000
+
+Limits Needed
+$1M / $2M
+
+Prior Losses
+No
+
+Has Subcontractors
+No
+
+Address
+7 MILKY WAY COURT
+OH
+
+==================================================
+AUDIT FIRST
+===========
+
+Identify every lead detail page that renders formData JSON.
+
+Search for:
+
+formData
+JSON.stringify
+Developer: View Raw JSON
+Captured Form Fields
+
+Show:
+
+Page
+Component
+Route
+Lead Type
+
+==================================================
+UI IMPROVEMENT
+==============
+
+Do NOT remove raw JSON.
+
+Keep:
+
+Developer: View Raw JSON
+
+But move it into a collapsible developer section.
+
+Default state:
+Collapsed.
+
+==================================================
+RENDER HUMAN FIELDS
+===================
+
+For all quote types:
+
+Render:
+
+Label | Value
+
+instead of raw JSON.
+
+Examples:
+
+General Liability
+Workers Comp
+Commercial Auto
+Property
+Cyber
+EPLI
+D&O
+BOP
+Transportation
+Limo
+NEMT
+
+==================================================
+SMART FIELD MAPPING
+===================
+
+Convert:
+
+annualRevenue → Annual Revenue
+annualPayroll → Annual Payroll
+priorLosses → Prior Losses
+operations → Operations
+limitsNeeded → Limits Needed
+hasSubcontractors → Has Subcontractors
+
+Format:
+
+Empty values:
+Display "Not Provided"
+
+Currency:
+9000 → $9,000
+120000 → $120,000
+
+Booleans:
+true → Yes
+false → No
+
+==================================================
+ADDRESS NORMALIZATION
+=====================
+
+Show:
+
+Street Address
+Address Line 2
+City
+State
+Zip
+
+Prefer top-level fields.
+
+Fallback to formData if top-level empty.
+
+==================================================
+CONTACT BLOCK
+=============
+
+Always display:
+
+Contact Name
+Email
+Phone
+Business Name
+Business Type
+
+At the top.
+
+==================================================
+FINAL RESULT
+============
+
+Agents should be able to read the lead without opening JSON.
+
+Raw JSON remains available only in a collapsible developer section.
+
+Provide:
+
+* files changed
+* screenshots
+* before/after comparison
+* npm run check
+* npm run build
