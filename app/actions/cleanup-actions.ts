@@ -3,6 +3,7 @@
 import { createClient } from "@/lib/supabase"
 import { handleAsyncError, createSuccessResponse } from "@/lib/error-utils"
 import { revalidatePath } from "next/cache"
+import { requireRoleServerAction } from "@/lib/auth/helpers"
 
 const adminSupabase = createClient({ useServiceRole: true })
 
@@ -11,6 +12,8 @@ const adminSupabase = createClient({ useServiceRole: true })
  * This will clear all client data to prepare for QQCatalyst import
  */
 export async function deleteAllClients() {
+  await requireRoleServerAction("admin")
+
   try {
     console.log("Starting cleanup of all existing clients...")
 
@@ -64,6 +67,8 @@ export async function deleteAllClients() {
  * Delete all related data (policies, renewals, etc.) associated with clients
  */
 export async function deleteAllClientRelatedData() {
+  await requireRoleServerAction("admin")
+
   try {
     console.log("Starting cleanup of all client-related data...")
 
@@ -81,45 +86,45 @@ export async function deleteAllClientRelatedData() {
     // 1. Delete tasks
     const { count: taskCount, error: taskError } = await adminSupabase
       .from("tasks")
-      .delete()
+      .delete({ count: "exact" })
       .neq("id", "00000000-0000-0000-0000-000000000000")
-      .select("*", { count: "exact", head: true })
+      .select("*")
 
     if (!taskError) results.tasks = taskCount || 0
 
     // 2. Delete quotes
     const { count: quoteCount, error: quoteError } = await adminSupabase
       .from("quotes")
-      .delete()
+      .delete({ count: "exact" })
       .neq("id", "00000000-0000-0000-0000-000000000000")
-      .select("*", { count: "exact", head: true })
+      .select("*")
 
     if (!quoteError) results.quotes = quoteCount || 0
 
     // 3. Delete renewals
     const { count: renewalCount, error: renewalError } = await adminSupabase
       .from("renewals")
-      .delete()
+      .delete({ count: "exact" })
       .neq("id", "00000000-0000-0000-0000-000000000000")
-      .select("*", { count: "exact", head: true })
+      .select("*")
 
     if (!renewalError) results.renewals = renewalCount || 0
 
     // 4. Delete policies
     const { count: policyCount, error: policyError } = await adminSupabase
       .from("policies")
-      .delete()
+      .delete({ count: "exact" })
       .neq("id", "00000000-0000-0000-0000-000000000000")
-      .select("*", { count: "exact", head: true })
+      .select("*")
 
     if (!policyError) results.policies = policyCount || 0
 
     // 5. Finally delete clients
     const { count: clientCount, error: clientError } = await adminSupabase
       .from("clients")
-      .delete()
+      .delete({ count: "exact" })
       .neq("id", "00000000-0000-0000-0000-000000000000")
-      .select("*", { count: "exact", head: true })
+      .select("*")
 
     if (!clientError) results.clients = clientCount || 0
 
@@ -148,6 +153,8 @@ export async function deleteAllClientRelatedData() {
  * Get count of existing data before cleanup
  */
 export async function getDataCounts() {
+  await requireRoleServerAction("admin")
+
   try {
     const counts = {
       clients: 0,

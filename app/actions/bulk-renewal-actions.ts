@@ -2,10 +2,13 @@
 
 import { createClient } from "@/lib/supabase"
 import { handleAsyncError } from "@/lib/error-utils"
+import { requireRoleServerAction } from "@/lib/auth/helpers"
 
 const adminSupabase = createClient({ useServiceRole: true })
 
 export async function getRenewalStats() {
+  await requireRoleServerAction("admin")
+
   try {
     const { data: allRenewals, error } = await adminSupabase.from("renewals").select("expiration_date")
 
@@ -31,6 +34,8 @@ export async function getRenewalStats() {
 }
 
 export async function deleteAllRenewals() {
+  await requireRoleServerAction("admin")
+
   try {
     const { error } = await adminSupabase.from("renewals").delete().neq("id", "00000000-0000-0000-0000-000000000000")
     if (error) throw error
@@ -41,6 +46,8 @@ export async function deleteAllRenewals() {
 }
 
 export async function deleteBadDateRenewals() {
+  await requireRoleServerAction("admin")
+
   try {
     const { error } = await adminSupabase
       .from("renewals")
@@ -54,6 +61,8 @@ export async function deleteBadDateRenewals() {
 }
 
 export async function deleteDuplicateRenewals() {
+  await requireRoleServerAction("admin")
+
   try {
     // This is a simplified approach - in production you'd want more sophisticated duplicate detection
     const { error } = await adminSupabase.rpc("delete_duplicate_renewals")

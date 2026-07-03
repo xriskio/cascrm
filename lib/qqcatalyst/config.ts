@@ -1,18 +1,13 @@
 // QQCatalyst configuration - Updated with React app patterns
-// User-provided credentials:
-// ClientIdentifier: 44c42186-c1b7-49ae-afd4-73d77527acc1
-// ClientSecret: f3f28807-ed94-409c-9e99-6e69cbec5e3e
-// Callback: https://login.qqcatalyst.com/winformcallback/completed.htm
 export const QQ_CONFIG = {
-  CLIENT_ID: process.env.QQ_CLIENT_ID || process.env.NEXT_PUBLIC_QQ_CLIENT_ID || process.env.QQCATALYST_CLIENT_ID || "44c42186-c1b7-49ae-afd4-73d77527acc1",
-  CLIENT_SECRET: process.env.QQ_CLIENT_SECRET || process.env.QQCATALYST_CLIENT_SECRET || "f3f28807-ed94-409c-9e99-6e69cbec5e3e",
+  CLIENT_ID: process.env.QQ_CLIENT_ID || process.env.NEXT_PUBLIC_QQ_CLIENT_ID || process.env.QQCATALYST_CLIENT_ID || "",
+  CLIENT_SECRET: process.env.QQ_CLIENT_SECRET || process.env.QQCATALYST_CLIENT_SECRET || "",
   USERNAME: process.env.QQ_USERNAME || "",
   PASSWORD: process.env.QQ_PASSWORD || "",
   TOKEN_URL: process.env.QQ_TOKEN_URL || "https://login.qqcatalyst.com/oauth/token",
   BASE_URL: process.env.QQ_BASE_URL || process.env.QQ_API_BASE || "http://api.qqcatalyst.com/v1",
   OAUTH_URL: process.env.QQ_OAUTH_URL || "https://login.qqcatalyst.com/oauth/authorize",
-  // User's registered client ID
-  OAUTH_CLIENT_ID: process.env.QQ_CLIENT_ID || process.env.NEXT_PUBLIC_QQ_CLIENT_ID || process.env.QQCATALYST_CLIENT_ID || "44c42186-c1b7-49ae-afd4-73d77527acc1",
+  OAUTH_CLIENT_ID: process.env.QQ_CLIENT_ID || process.env.NEXT_PUBLIC_QQ_CLIENT_ID || process.env.QQCATALYST_CLIENT_ID || "",
 }
 
 // Validate configuration
@@ -40,8 +35,8 @@ export function getQQConfig() {
 export const OAUTH_CONFIG = {
   authUrl: "https://login.qqcatalyst.com/oauth/authorize",
   tokenUrl: "https://login.qqcatalyst.com/oauth/token",
-  clientId: process.env.QQ_CLIENT_ID || process.env.NEXT_PUBLIC_QQ_CLIENT_ID || process.env.QQCATALYST_CLIENT_ID || "44c42186-c1b7-49ae-afd4-73d77527acc1",
-  clientSecret: process.env.QQ_CLIENT_SECRET || process.env.QQCATALYST_CLIENT_SECRET || "f3f28807-ed94-409c-9e99-6e69cbec5e3e",
+  clientId: process.env.QQ_CLIENT_ID || process.env.NEXT_PUBLIC_QQ_CLIENT_ID || process.env.QQCATALYST_CLIENT_ID || "",
+  clientSecret: process.env.QQ_CLIENT_SECRET || process.env.QQCATALYST_CLIENT_SECRET || "",
   redirectUri: `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/api/auth/qqcatalyst/callback`,
   scope: "read write",
 }

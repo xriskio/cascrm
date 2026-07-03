@@ -13,10 +13,10 @@ export default function QQCatalystAuthPage() {
   const [loading, setLoading] = useState(false)
   const [result, setResult] = useState<any>(null)
   const [credentials, setCredentials] = useState({
-    username: "wael@casurance.com",
-    password: "Think0202!!!",
-    clientId: "44c42186-c1b7-49ae-afd4-73d77527acc1",
-    clientSecret: "f3f28807-ed94-409c-9e99-6e69cbec5e3e",
+    username: "your-qq-username@example.com",
+    password: "your-qq-password",
+    clientId: "your-qq-client-id",
+    clientSecret: "your-qq-client-secret",
     tokenUrl: "https://login.qqcatalyst.com/oauth/token",
   })
 

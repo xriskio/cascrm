@@ -1,11 +1,9 @@
 // QQCatalyst OAuth authentication handler
 
-// Use the environment variables as provided by the user
 const QQ_TOKEN_URL = process.env.QQ_TOKEN_URL || "https://login.qqcatalyst.com/oauth/token"
 
-// Try the new QQCATALYST_* credentials first, fallback to old QQ_* credentials
-const QQ_CLIENT_ID = process.env.QQ_CLIENT_ID || process.env.QQCATALYST_CLIENT_ID || "44c42186-c1b7-49ae-afd4-73d77527acc1"
-const QQ_CLIENT_SECRET = process.env.QQ_CLIENT_SECRET || process.env.QQCATALYST_CLIENT_SECRET || "f3f28807-ed94-409c-9e99-6e69cbec5e3e"
+const QQ_CLIENT_ID = process.env.QQ_CLIENT_ID || process.env.QQCATALYST_CLIENT_ID || ""
+const QQ_CLIENT_SECRET = process.env.QQ_CLIENT_SECRET || process.env.QQCATALYST_CLIENT_SECRET || ""
 const QQ_USERNAME = process.env.QQ_USERNAME || ""
 const QQ_PASSWORD = process.env.QQ_PASSWORD || ""
 

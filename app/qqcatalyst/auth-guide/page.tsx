@@ -86,7 +86,7 @@ export default function QQCatalystAuthGuidePage() {
                         copyToClipboard(
                           "Authorization: Basic " +
                             Buffer.from(
-                              "44c42186-c1b7-49ae-afd4-73d77527acc1:f3f28807-ed94-409c-9e99-6e69cbec5e3e",
+                              "your-qq-client-id:your-qq-client-secret",
                             ).toString("base64"),
                           "auth-header",
                         )
@@ -119,23 +119,23 @@ export default function QQCatalystAuthGuidePage() {
                       </tr>
                       <tr>
                         <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">username</td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm">wael@casurance.com</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm">your-qq-username@example.com</td>
                       </tr>
                       <tr>
                         <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">password</td>
-                        <td className="px-6 py-4 whitespace-nowrap text-sm">Think0202!!!</td>
+                        <td className="px-6 py-4 whitespace-nowrap text-sm">your-qq-password</td>
                       </tr>
                     </tbody>
                   </table>
                 </div>
                 <div className="mt-3 bg-slate-50 dark:bg-slate-900 p-3 rounded-md flex items-center justify-between">
-                  <code className="text-sm">grant_type=password&username=wael@casurance.com&password=Think0202!!!</code>
+                  <code className="text-sm">grant_type=password&username=your-qq-username@example.com&password=your-qq-password</code>
                   <Button
                     variant="ghost"
                     size="sm"
                     onClick={() =>
                       copyToClipboard(
-                        "grant_type=password&username=wael@casurance.com&password=Think0202!!!",
+                        "grant_type=password&username=your-qq-username@example.com&password=your-qq-password",
                         "body-params",
                       )
                     }
@@ -194,10 +194,10 @@ export default function QQCatalystAuthGuidePage() {
                 <div className="bg-slate-50 dark:bg-slate-900 p-4 rounded-md">
                   <pre className="text-xs text-slate-800 dark:text-slate-200 whitespace-pre">
                     {`# .env (never check into git)
-QQ_CLIENT_ID=44c42186-c1b7-49ae-afd4-73d77527acc1
-QQ_CLIENT_SECRET=f3f28807-ed94-409c-9e99-6e69cbec5e3e
-QQ_USERNAME=wael@casurance.com
-QQ_PASSWORD=Think0202!!!
+QQ_CLIENT_ID=your-qq-client-id
+QQ_CLIENT_SECRET=your-qq-client-secret
+QQ_USERNAME=your-qq-username@example.com
+QQ_PASSWORD=your-qq-password
 QQ_TOKEN_URL=https://login.qqcatalyst.com/oauth/token
 QQ_API_BASE=https://api.qqcatalyst.com/v1`}
                   </pre>
@@ -208,10 +208,10 @@ QQ_API_BASE=https://api.qqcatalyst.com/v1`}
                   className="mt-4"
                   onClick={() =>
                     copyToClipboard(
-                      `QQ_CLIENT_ID=44c42186-c1b7-49ae-afd4-73d77527acc1
-QQ_CLIENT_SECRET=f3f28807-ed94-409c-9e99-6e69cbec5e3e
-QQ_USERNAME=wael@casurance.com
-QQ_PASSWORD=Think0202!!!
+                      `QQ_CLIENT_ID=your-qq-client-id
+QQ_CLIENT_SECRET=your-qq-client-secret
+QQ_USERNAME=your-qq-username@example.com
+QQ_PASSWORD=your-qq-password
 QQ_TOKEN_URL=https://login.qqcatalyst.com/oauth/token
 QQ_API_BASE=https://api.qqcatalyst.com/v1`,
                       "env-vars",

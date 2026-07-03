@@ -1,11 +1,14 @@
 import type React from "react"
 import Link from "next/link"
+import { requireRoleServerAction } from "@/lib/auth/helpers"
 
-export default function AdminLayout({
+export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
+  await requireRoleServerAction("admin")
+
   return (
     <div className="flex h-screen bg-gray-50">
       {/* Sidebar */}

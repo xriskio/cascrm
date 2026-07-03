@@ -90,15 +90,15 @@ export default function QQCatalystApiDocsPage() {
             <div className="grid gap-2 font-mono text-sm">
               <div className="flex justify-between p-2 bg-muted rounded">
                 <span>QQ_CLIENT_ID</span>
-                <span className="text-muted-foreground">44c42186-c1b7-49ae-afd4-73d77527acc1</span>
+                <span className="text-muted-foreground">your-qq-client-id</span>
               </div>
               <div className="flex justify-between p-2 bg-muted rounded">
                 <span>QQ_CLIENT_SECRET</span>
-                <span className="text-muted-foreground">f3f28807-ed94-409c-9e99-6e69cbec5e3e</span>
+                <span className="text-muted-foreground">your-qq-client-secret</span>
               </div>
               <div className="flex justify-between p-2 bg-muted rounded">
                 <span>QQ_USERNAME</span>
-                <span className="text-muted-foreground">wael@casurance.com</span>
+                <span className="text-muted-foreground">your-qq-username@example.com</span>
               </div>
               <div className="flex justify-between p-2 bg-muted rounded">
                 <span>QQ_PASSWORD</span>

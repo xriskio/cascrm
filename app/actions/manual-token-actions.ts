@@ -1,11 +1,14 @@
 "use server"
 
 import { createClient } from "@/lib/supabase/server"
+import { requireRoleServerAction } from "@/lib/auth/helpers"
 
 export async function saveManualToken(
   token: string,
   name = "Updated Working Token"
 ) {
+  await requireRoleServerAction("admin")
+
   try {
     // First test the token
     const testResult = await testQQToken(token)
@@ -54,6 +57,8 @@ export async function saveManualToken(
 }
 
 export async function testQQToken(token: string) {
+  await requireRoleServerAction("admin")
+
   try {
     const qqBaseUrl = process.env.QQ_BASE_URL || "https://api.qqcatalyst.com"
 
@@ -117,6 +122,8 @@ export async function testQQToken(token: string) {
 }
 
 export async function getActiveToken() {
+  await requireRoleServerAction("admin")
+
   try {
     const supabase = await createClient()
 
@@ -145,6 +152,8 @@ export async function getActiveToken() {
 }
 
 export async function clearAllTokens() {
+  await requireRoleServerAction("admin")
+
   try {
     const supabase = await createClient()
 

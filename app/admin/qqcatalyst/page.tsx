@@ -382,11 +382,11 @@ export default function QQCatalystAdminPage() {
                   <div className="grid grid-cols-2 gap-4">
                     <div className="border rounded-md p-3">
                       <p className="text-sm font-medium text-gray-500">Client ID</p>
-                      <p className="font-mono text-sm truncate">44c42186-c1b7-49ae-afd4-73d77527acc1</p>
+                      <p className="font-mono text-sm truncate">your-qq-client-id</p>
                     </div>
                     <div className="border rounded-md p-3">
                       <p className="text-sm font-medium text-gray-500">Client Secret</p>
-                      <p className="font-mono text-sm truncate">f3f28807-ed94-409c-9e99-6e69cbec5e3e</p>
+                      <p className="font-mono text-sm truncate">your-qq-client-secret</p>
                     </div>
                   </div>
                 </div>

@@ -2,6 +2,7 @@
 
 import { createClient } from "@/lib/supabase/server"
 import { revalidatePath } from "next/cache"
+import { requireRoleServerAction } from "@/lib/auth/helpers"
 
 export interface QQCatalystToken {
   id: string
@@ -26,6 +27,8 @@ export interface QQCatalystToken {
 }
 
 export async function getQQCatalystTokens() {
+  await requireRoleServerAction("admin")
+
   const supabase = await createClient()
 
   try {
@@ -48,6 +51,8 @@ export async function getQQCatalystTokens() {
 }
 
 export async function getQQCatalystToken(id: string) {
+  await requireRoleServerAction("admin")
+
   const supabase = await createClient()
 
   try {
@@ -71,6 +76,8 @@ export async function getQQCatalystToken(id: string) {
 }
 
 export async function createQQCatalystToken(tokenData: Partial<QQCatalystToken>) {
+  await requireRoleServerAction("admin")
+
   const supabase = await createClient()
 
   try {
@@ -104,6 +111,8 @@ export async function createQQCatalystToken(tokenData: Partial<QQCatalystToken>)
 }
 
 export async function updateQQCatalystToken(id: string, tokenData: Partial<QQCatalystToken>) {
+  await requireRoleServerAction("admin")
+
   const supabase = await createClient()
 
   try {
@@ -138,6 +147,8 @@ export async function updateQQCatalystToken(id: string, tokenData: Partial<QQCat
 }
 
 export async function deleteQQCatalystToken(id: string) {
+  await requireRoleServerAction("admin")
+
   const supabase = await createClient()
 
   try {
@@ -157,7 +168,7 @@ export async function deleteQQCatalystToken(id: string) {
 }
 
 export async function refreshQQCatalystToken(id: string) {
-  const supabase = await createClient()
+  await requireRoleServerAction("admin")
 
   try {
     // Get the token
@@ -214,11 +225,13 @@ async function refreshTokenWithCredentials(token: QQCatalystToken) {
     return { success: true, data }
   } catch (error) {
     console.error("Error refreshing token:", error)
-    return { success: false, error: error.message }
+    return { success: false, error: error instanceof Error ? error.message : "Failed to refresh token" }
   }
 }
 
 export async function testQQCatalystToken(id: string, endpoint = "/v1/Carriers") {
+  await requireRoleServerAction("admin")
+
   try {
     const tokenResult = await getQQCatalystToken(id)
     if (!tokenResult.success || !tokenResult.data) {
@@ -243,6 +256,6 @@ export async function testQQCatalystToken(id: string, endpoint = "/v1/Carriers")
     return { success: true, data }
   } catch (error) {
     console.error("Error testing QQCatalyst token:", error)
-    return { success: false, error: error.message }
+    return { success: false, error: error instanceof Error ? error.message : "Failed to test token" }
   }
 }

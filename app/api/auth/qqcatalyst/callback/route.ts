@@ -41,7 +41,7 @@ export async function GET(request: NextRequest) {
         expires_in: tokenData.expires_in || 604800,
         expires_at: new Date(Date.now() + (tokenData.expires_in || 604800) * 1000).toISOString(),
         client_id: process.env.QQ_CLIENT_ID || process.env.QQCATALYST_CLIENT_ID || "",
-        client_secret: process.env.QQ_CLIENT_SECRET || process.env.QQCATALYST_CLIENT_SECRET || "",
+        client_secret: null,
         grant_type: "authorization_code",
         scope: "openid",
         access_token_url: process.env.QQ_TOKEN_URL || "https://login.qqcatalyst.com/oauth/token",
@@ -75,15 +75,16 @@ export async function GET(request: NextRequest) {
 
     return response
   } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : "OAuth callback failed"
     return NextResponse.redirect(
-      `${process.env.NEXT_PUBLIC_APP_URL}/qqcatalyst/oauth?error=${encodeURIComponent(error.message)}`,
+      `${process.env.NEXT_PUBLIC_APP_URL}/qqcatalyst/oauth?error=${encodeURIComponent(errorMessage)}`,
     )
   }
 }
 
 async function exchangeCodeForToken(code: string) {
-  const clientId = process.env.QQ_CLIENT_ID || process.env.QQCATALYST_CLIENT_ID || "44c42186-c1b7-49ae-afd4-73d77527acc1"
-  const clientSecret = process.env.QQ_CLIENT_SECRET || process.env.QQCATALYST_CLIENT_SECRET || "f3f28807-ed94-409c-9e99-6e69cbec5e3e"
+  const clientId = process.env.QQ_CLIENT_ID || process.env.QQCATALYST_CLIENT_ID || ""
+  const clientSecret = process.env.QQ_CLIENT_SECRET || process.env.QQCATALYST_CLIENT_SECRET || ""
   const tokenUrl = process.env.QQ_TOKEN_URL || "https://login.qqcatalyst.com/oauth/token"
   const redirectUri = `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/api/auth/qqcatalyst/callback`
 
