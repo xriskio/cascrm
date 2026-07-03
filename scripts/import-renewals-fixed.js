@@ -1,13 +1,19 @@
 import { createClient } from "@supabase/supabase-js"
 
-// Hardcoded credentials for this import
-const supabaseUrl = "https://nybxlheqpgktxpwkuigg.supabase.co"
+// Initialize Supabase client with admin privileges to bypass RLS
+const supabaseUrl = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL
 const supabaseServiceKey =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im55YnhsaGVxcGdrdHhwd2t1aWdnIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc0NzExNjExMiwiZXhwIjoyMDYyNjkyMTEyfQ.UWQr3HeAOg-oypBqJMgfmN1w-HTdoH6o3bVUvVuWkjw"
+  process.env.SUPABASE_SERVICE_KEY ||
+  process.env.SUPABASE_SERVICE_ROLE_KEY
 
-console.log("🚀 Starting renewal import with hardcoded credentials...")
+console.log("🚀 Starting renewal import...")
 console.log("📊 Supabase URL:", supabaseUrl)
-console.log("🔑 Service Key: ✓ Found")
+console.log("🔑 Service Key:", supabaseServiceKey ? "✓ Found" : "✗ Missing")
+
+if (!supabaseUrl || !supabaseServiceKey) {
+  console.error("Missing Supabase credentials")
+  process.exit(1)
+}
 
 const supabase = createClient(supabaseUrl, supabaseServiceKey)
 

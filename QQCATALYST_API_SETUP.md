@@ -4,8 +4,8 @@
 
 Your QQCatalyst API credentials have been securely stored in Replit Secrets:
 
-- ✅ **QQCATALYST_CLIENT_ID**: `44c42186-c1b7-49ae-afd4-73d77527acc1`
-- ✅ **QQCATALYST_CLIENT_SECRET**: `f3f28807-ed94-409c-9e99-6e69cbec5e3e`
+- ✅ **QQCATALYST_CLIENT_ID**: `your-qq-client-id`
+- ✅ **QQCATALYST_CLIENT_SECRET**: `your-qq-client-secret`
 - ✅ **Callback URL**: `https://login.qqcatalyst.com/winformcallback/completed.htm`
 
 ## 🔧 Authentication Implementation
@@ -146,7 +146,7 @@ If you encounter issues:
 ## 📖 Resources
 
 - **API Documentation**: https://api.qqcatalyst.com/help
-- **Your Client ID**: `44c42186-c1b7-49ae-afd4-73d77527acc1`
+- **Your Client ID**: `your-qq-client-id`
 - **Callback URL**: `https://login.qqcatalyst.com/winformcallback/completed.htm`
 
 ---

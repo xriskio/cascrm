@@ -126,38 +126,38 @@ export default function EnvSetupPage() {
 
                   <div className="bg-muted p-4 rounded-md space-y-2">
                     <div className="flex items-center justify-between">
-                      <code className="text-sm">QQ_CLIENT_ID=44c42186-c1b7-49ae-afd4-73d77527acc1</code>
+                      <code className="text-sm">QQ_CLIENT_ID=your-qq-client-id</code>
                       <Button
                         variant="ghost"
                         size="sm"
-                        onClick={() => copyToClipboard("QQ_CLIENT_ID=44c42186-c1b7-49ae-afd4-73d77527acc1")}
+                        onClick={() => copyToClipboard("QQ_CLIENT_ID=your-qq-client-id")}
                       >
                         <Copy className="h-4 w-4" />
                       </Button>
                     </div>
                     <div className="flex items-center justify-between">
-                      <code className="text-sm">QQ_CLIENT_SECRET=f3f28807-ed94-409c-9e99-6e69cbec5e3e</code>
+                      <code className="text-sm">QQ_CLIENT_SECRET=your-qq-client-secret</code>
                       <Button
                         variant="ghost"
                         size="sm"
-                        onClick={() => copyToClipboard("QQ_CLIENT_SECRET=f3f28807-ed94-409c-9e99-6e69cbec5e3e")}
+                        onClick={() => copyToClipboard("QQ_CLIENT_SECRET=your-qq-client-secret")}
                       >
                         <Copy className="h-4 w-4" />
                       </Button>
                     </div>
                     <div className="flex items-center justify-between">
-                      <code className="text-sm">QQ_USERNAME=wael@casurance.com</code>
+                      <code className="text-sm">QQ_USERNAME=your-qq-username@example.com</code>
                       <Button
                         variant="ghost"
                         size="sm"
-                        onClick={() => copyToClipboard("QQ_USERNAME=wael@casurance.com")}
+                        onClick={() => copyToClipboard("QQ_USERNAME=your-qq-username@example.com")}
                       >
                         <Copy className="h-4 w-4" />
                       </Button>
                     </div>
                     <div className="flex items-center justify-between">
-                      <code className="text-sm">QQ_PASSWORD=Think0202!!!</code>
-                      <Button variant="ghost" size="sm" onClick={() => copyToClipboard("QQ_PASSWORD=Think0202!!!")}>
+                      <code className="text-sm">QQ_PASSWORD=your-qq-password</code>
+                      <Button variant="ghost" size="sm" onClick={() => copyToClipboard("QQ_PASSWORD=your-qq-password")}>
                         <Copy className="h-4 w-4" />
                       </Button>
                     </div>
@@ -176,10 +176,10 @@ export default function EnvSetupPage() {
                   <div className="mt-4">
                     <Button
                       onClick={() =>
-                        copyToClipboard(`QQ_CLIENT_ID=44c42186-c1b7-49ae-afd4-73d77527acc1
-QQ_CLIENT_SECRET=f3f28807-ed94-409c-9e99-6e69cbec5e3e
-QQ_USERNAME=wael@casurance.com
-QQ_PASSWORD=Think0202!!!
+                        copyToClipboard(`QQ_CLIENT_ID=your-qq-client-id
+QQ_CLIENT_SECRET=your-qq-client-secret
+QQ_USERNAME=your-qq-username@example.com
+QQ_PASSWORD=your-qq-password
 QQ_TOKEN_URL=https://login.qqcatalyst.com/oauth/token`)
                       }
                     >
@@ -205,10 +205,10 @@ QQ_TOKEN_URL=https://login.qqcatalyst.com/oauth/token`)
 
                   <div className="bg-muted p-4 rounded-md">
                     <pre className="text-sm whitespace-pre-wrap">
-                      {`QQ_CLIENT_ID=44c42186-c1b7-49ae-afd4-73d77527acc1
-QQ_CLIENT_SECRET=f3f28807-ed94-409c-9e99-6e69cbec5e3e
-QQ_USERNAME=wael@casurance.com
-QQ_PASSWORD=Think0202!!!
+                      {`QQ_CLIENT_ID=your-qq-client-id
+QQ_CLIENT_SECRET=your-qq-client-secret
+QQ_USERNAME=your-qq-username@example.com
+QQ_PASSWORD=your-qq-password
 QQ_TOKEN_URL=https://login.qqcatalyst.com/oauth/token`}
                     </pre>
                   </div>
@@ -216,10 +216,10 @@ QQ_TOKEN_URL=https://login.qqcatalyst.com/oauth/token`}
                   <div className="mt-4">
                     <Button
                       onClick={() =>
-                        copyToClipboard(`QQ_CLIENT_ID=44c42186-c1b7-49ae-afd4-73d77527acc1
-QQ_CLIENT_SECRET=f3f28807-ed94-409c-9e99-6e69cbec5e3e
-QQ_USERNAME=wael@casurance.com
-QQ_PASSWORD=Think0202!!!
+                        copyToClipboard(`QQ_CLIENT_ID=your-qq-client-id
+QQ_CLIENT_SECRET=your-qq-client-secret
+QQ_USERNAME=your-qq-username@example.com
+QQ_PASSWORD=your-qq-password
 QQ_TOKEN_URL=https://login.qqcatalyst.com/oauth/token`)
                       }
                     >
