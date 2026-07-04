@@ -21,7 +21,7 @@ export async function GET(request: Request) {
           success: false,
           exists: false,
           error: "clients table does not exist",
-          message: "You need to run /fix-database to create the table"
+          message: "Run the documented database setup SQL to create the clients table."
         })
       }
       
