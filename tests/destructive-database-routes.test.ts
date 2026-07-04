@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest"
-import { NextResponse } from "next/server"
+import { NextRequest, NextResponse } from "next/server"
 
 const mockNotFound = vi.hoisted(() =>
   vi.fn(() => {
@@ -26,7 +26,7 @@ import FixDatabasePage from "@/app/fix-database/page"
 import { POST as clearAllRenewals } from "@/app/api/renewals/clear-all/route"
 
 function createRequest() {
-  return new Request("http://localhost:5000/api/renewals/clear-all", {
+  return new NextRequest("http://localhost:5000/api/renewals/clear-all", {
     method: "POST",
   })
 }
