@@ -1,8 +1,9 @@
 import { NextResponse } from "next/server"
+import type { NextRequest } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { requireAuth } from "@/lib/auth/api-auth"
 
-export async function GET(request: Request) {
+export async function GET(request: NextRequest) {
   const authResult = await requireAuth(request)
   if (authResult instanceof NextResponse) return authResult
 
@@ -21,7 +22,7 @@ export async function GET(request: Request) {
           success: false,
           exists: false,
           error: "clients table does not exist",
-          message: "You need to run /fix-database to create the table"
+          message: "Run the documented database setup SQL to create the clients table."
         })
       }
       
