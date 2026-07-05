@@ -107,6 +107,30 @@ describe("requireAdmin", () => {
     expect(json.error).toContain("Forbidden")
   })
 
+  it("does not allow caller-controlled metadata to grant admin access", async () => {
+    const mockUser = { id: "user-123", user_metadata: { role: "admin" } }
+    mockCreateClient.mockReturnValue({
+      auth: {
+        getUser: vi.fn().mockResolvedValue({
+          data: { user: mockUser },
+          error: null,
+        }),
+      },
+      from: vi.fn().mockReturnValue({
+        select: vi.fn().mockReturnValue({
+          eq: vi.fn().mockReturnValue({
+            single: vi.fn().mockResolvedValue({ data: { role: "user" } }),
+          }),
+        }),
+      }),
+    })
+
+    const result = await requireAdmin(createRequest())
+    expect(result).toBeInstanceOf(NextResponse)
+    const json = await (result as NextResponse).json()
+    expect(json.error).toContain("Forbidden")
+  })
+
   it("returns user when admin", async () => {
     const mockUser = { id: "admin-123", user_metadata: { role: "admin" } }
     mockCreateClient.mockReturnValue({
