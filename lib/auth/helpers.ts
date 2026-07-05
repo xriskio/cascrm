@@ -54,14 +54,7 @@ export async function getUserRole(userId: string): Promise<UserRole> {
     }
   )
 
-  // First try user_metadata
-  const { data: userData } = await supabase.auth.getUser()
-  const metadataRole = userData.user?.user_metadata?.role as UserRole
-  if (metadataRole && ["admin", "agent", "user"].includes(metadataRole)) {
-    return metadataRole
-  }
-
-  // Fallback to users table
+  // Authorization must use the server-maintained profile row, not caller-controlled auth metadata.
   const { data: profile } = await supabase
     .from("users")
     .select("role")

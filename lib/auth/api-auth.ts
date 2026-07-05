@@ -28,7 +28,8 @@ export async function requireAdmin(request: NextRequest) {
     .eq("id", user.id)
     .single()
 
-  const role = dbUser?.role || user?.user_metadata?.role || "user"
+  // Auth user_metadata is editable by the user and must not grant authorization.
+  const role = dbUser?.role || "user"
 
   if (role !== "admin") {
     return NextResponse.json(

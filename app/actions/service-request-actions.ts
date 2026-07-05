@@ -1,6 +1,7 @@
 "use server"
 
 import { createClient } from "@/lib/supabase"
+import { requireAuthServerAction, requireRoleServerAction } from "@/lib/auth/helpers"
 import { revalidatePath } from "next/cache"
 
 export async function createServiceRequest(data: {
@@ -13,6 +14,8 @@ export async function createServiceRequest(data: {
   specificData: string
 }) {
   try {
+    await requireAuthServerAction()
+
     // Use service role to bypass RLS policies
     const supabase = createClient({ useServiceRole: true })
 
@@ -51,6 +54,8 @@ export async function createServiceRequest(data: {
 
 export async function getServiceRequests() {
   try {
+    await requireRoleServerAction("agent")
+
     // Use service role to bypass RLS policies
     const supabase = createClient({ useServiceRole: true })
 
@@ -88,6 +93,8 @@ export async function getServiceRequests() {
 
 export async function getServiceRequestById(id: string) {
   try {
+    await requireRoleServerAction("agent")
+
     // Use service role to bypass RLS policies
     const supabase = createClient({ useServiceRole: true })
 
@@ -126,6 +133,8 @@ export async function getServiceRequestById(id: string) {
 
 export async function updateServiceRequestStatus(id: string, status: string) {
   try {
+    await requireRoleServerAction("agent")
+
     // Use service role to bypass RLS policies
     const supabase = createClient({ useServiceRole: true })
 

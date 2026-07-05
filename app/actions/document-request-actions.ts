@@ -1,6 +1,7 @@
 "use server"
 
 import { createClient } from "@/lib/supabase"
+import { requireRoleServerAction } from "@/lib/auth/helpers"
 import { revalidatePath } from "next/cache"
 
 export async function createDocumentRequest(data: {
@@ -15,6 +16,8 @@ export async function createDocumentRequest(data: {
   notes?: string
 }) {
   try {
+    await requireRoleServerAction("agent")
+
     const supabase = createClient({ useServiceRole: true })
 
     // Generate tracking number
@@ -55,6 +58,8 @@ export async function createDocumentRequest(data: {
 
 export async function getDocumentRequests() {
   try {
+    await requireRoleServerAction("agent")
+
     const supabase = createClient({ useServiceRole: true })
 
     const { data, error } = await supabase
@@ -76,6 +81,8 @@ export async function getDocumentRequests() {
 
 export async function getDocumentStats() {
   try {
+    await requireRoleServerAction("agent")
+
     const supabase = createClient({ useServiceRole: true })
 
     const { data: allRequests } = await supabase
@@ -126,6 +133,8 @@ export async function getDocumentStats() {
 
 export async function updateDocumentStatus(id: string, status: string) {
   try {
+    await requireRoleServerAction("agent")
+
     const supabase = createClient({ useServiceRole: true })
 
     const updateData: any = {
@@ -155,6 +164,8 @@ export async function updateDocumentStatus(id: string, status: string) {
 
 export async function sendDocumentReminder(id: string) {
   try {
+    await requireRoleServerAction("agent")
+
     const supabase = createClient({ useServiceRole: true })
 
     // Get the document request details first
@@ -216,6 +227,8 @@ export async function sendDocumentReminder(id: string) {
 
 export async function sendBulkDocumentReminders() {
   try {
+    await requireRoleServerAction("agent")
+
     const supabase = createClient({ useServiceRole: true })
 
     // Get all outstanding (non-received) document requests
