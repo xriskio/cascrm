@@ -1,12 +1,12 @@
 import { type NextRequest, NextResponse } from "next/server"
-import { requireAuth } from "@/lib/auth/api-auth"
+import { requireAdmin } from "@/lib/auth/api-auth"
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 import { createClient } from "@/lib/supabase/server"
 
 export async function POST(request: NextRequest) {
-  const authResult = await requireAuth(request)
+  const authResult = await requireAdmin(request)
   if (authResult instanceof NextResponse) return authResult
 
   try {
