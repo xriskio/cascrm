@@ -2,6 +2,30 @@
 
 import { createClient } from "@/lib/supabase/server"
 
+async function createAdminClient() {
+  const supabase = await createClient()
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser()
+
+  if (authError || !user) {
+    throw new Error("Unauthorized: You must be logged in")
+  }
+
+  const { data: dbUser, error: roleError } = await supabase
+    .from("users")
+    .select("role")
+    .eq("id", user.id)
+    .single()
+
+  if (roleError || dbUser?.role !== "admin") {
+    throw new Error("Forbidden: Admin access required")
+  }
+
+  return supabase
+}
+
 export async function getRenewals() {
   try {
     const supabase = await createClient()
@@ -76,7 +100,7 @@ export async function updateRenewalStatus(id: string, status: string) {
 
 export async function deleteRenewal(id: string) {
   try {
-    const supabase = await createClient()
+    const supabase = await createAdminClient()
 
     const { error } = await supabase.from("renewals").delete().eq("id", id)
 
@@ -96,7 +120,7 @@ export async function deleteRenewal(id: string) {
 
 export async function removeDuplicateRenewals() {
   try {
-    const supabase = await createClient()
+    const supabase = await createAdminClient()
 
     // Find duplicates based on policy_number and client_name
     const { data: renewals, error: fetchError } = await supabase
@@ -140,7 +164,7 @@ export async function removeDuplicateRenewals() {
 
 export async function bulkDeleteRenewals(renewalIds: string[]) {
   try {
-    const supabase = await createClient()
+    const supabase = await createAdminClient()
 
     const { error } = await supabase.from("renewals").delete().in("id", renewalIds)
 

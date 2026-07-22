@@ -119,10 +119,17 @@ CREATE POLICY "renewals_update_all" ON renewals
   TO authenticated
   USING (true);
 
-CREATE POLICY "renewals_delete_all" ON renewals
+CREATE POLICY "renewals_delete_admin" ON renewals
   FOR DELETE
   TO authenticated
-  USING (true);
+  USING (
+    EXISTS (
+      SELECT 1
+      FROM public.users
+      WHERE users.id = auth.uid()
+        AND users.role = 'admin'
+    )
+  );
 
 -- ============================================
 -- submissions table
