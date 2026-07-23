@@ -1,17 +1,26 @@
 import { type NextRequest, NextResponse } from "next/server"
-import { requireAuth } from "@/lib/auth/api-auth"
+import { requireAdmin } from "@/lib/auth/api-auth"
+import { createClient } from "@/lib/supabase/server"
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
-import { createClient } from "@/lib/supabase/server"
+
+const ALLOWED_DEBUG_TABLES = new Set(["contacts", "policies"])
 
 export async function GET(request: NextRequest) {
-  const authResult = await requireAuth(request)
+  const authResult = await requireAdmin(request)
   if (authResult instanceof NextResponse) return authResult
 
   try {
     const { searchParams } = new URL(request.url)
     const table = searchParams.get("table") || "contacts"
+
+    if (!ALLOWED_DEBUG_TABLES.has(table)) {
+      return NextResponse.json(
+        { error: "Unsupported debug table." },
+        { status: 400 }
+      )
+    }
 
     const supabase = await createClient()
 
