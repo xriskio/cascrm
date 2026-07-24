@@ -59,8 +59,8 @@ export async function POST(request: NextRequest) {
         name: "client_credentials_body_params",
         params: {
           grant_type: "client_credentials",
-          client_id: process.env.QQ_CLIENT_ID,
-          client_secret: process.env.QQ_CLIENT_SECRET,
+          client_id: process.env.QQ_CLIENT_ID || "",
+          client_secret: process.env.QQ_CLIENT_SECRET || "",
         },
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",

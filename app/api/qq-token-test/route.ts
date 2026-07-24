@@ -18,6 +18,18 @@ function redactTokenData(tokenData: unknown) {
   return redacted
 }
 
+type TokenTestResult = {
+  url?: string
+  method: string
+  status: number
+  success: boolean
+  contentType?: string | null
+  response?: string
+  isJson?: boolean
+  tokenData?: any
+  error?: string
+}
+
 export async function GET(request: NextRequest) {
   const authResult = await requireAdmin(request)
   if (authResult instanceof NextResponse) return authResult
@@ -44,9 +56,9 @@ export async function GET(request: NextRequest) {
       process.env.QQ_OAUTH_URL,
       "https://login.qqcatalyst.com/oauth/token",
       "https://api.qqcatalyst.com/oauth/token",
-    ].filter(Boolean)
+    ].filter((tokenUrl): tokenUrl is string => Boolean(tokenUrl))
 
-    const tokenResults = []
+    const tokenResults: TokenTestResult[] = []
     let successfulAccessToken: string | null = null
 
     for (const tokenUrl of tokenUrls) {
