@@ -1,10 +1,37 @@
 export const dynamic = "force-dynamic"
 
-import { NextResponse } from "next/server"
-import { requireAuth } from "@/lib/auth/api-auth"
+import { type NextRequest, NextResponse } from "next/server"
+import { requireAdmin } from "@/lib/auth/api-auth"
 
-export async function GET(request: Request) {
-  const authResult = await requireAuth(request)
+function redactTokenData(tokenData: unknown) {
+  if (!tokenData || typeof tokenData !== "object" || Array.isArray(tokenData)) {
+    return tokenData
+  }
+
+  const redacted = { ...tokenData } as Record<string, unknown>
+  for (const key of ["access_token", "refresh_token", "id_token", "client_secret", "password"]) {
+    if (key in redacted) {
+      redacted[key] = "[redacted]"
+    }
+  }
+
+  return redacted
+}
+
+type TokenTestResult = {
+  url?: string
+  method: string
+  status: number
+  success: boolean
+  contentType?: string | null
+  response?: string
+  isJson?: boolean
+  tokenData?: any
+  error?: string
+}
+
+export async function GET(request: NextRequest) {
+  const authResult = await requireAdmin(request)
   if (authResult instanceof NextResponse) return authResult
 
   try {
@@ -15,11 +42,9 @@ export async function GET(request: Request) {
       QQ_BASE_URL: process.env.QQ_BASE_URL || "Not set",
       QQ_OAUTH_URL: process.env.QQ_OAUTH_URL || "Not set",
       QQ_TOKEN_URL: process.env.QQ_TOKEN_URL || "Not set",
-      QQ_CLIENT_ID: process.env.QQ_CLIENT_ID ? `Set (${process.env.QQ_CLIENT_ID.substring(0, 8)}...)` : "❌ Missing",
-      QQ_CLIENT_SECRET: process.env.QQ_CLIENT_SECRET
-        ? `Set (${process.env.QQ_CLIENT_SECRET.substring(0, 8)}...)`
-        : "❌ Missing",
-      QQ_USERNAME: process.env.QQ_USERNAME ? `Set (${process.env.QQ_USERNAME})` : "❌ Missing",
+      QQ_CLIENT_ID: process.env.QQ_CLIENT_ID ? "Set" : "❌ Missing",
+      QQ_CLIENT_SECRET: process.env.QQ_CLIENT_SECRET ? "Set" : "❌ Missing",
+      QQ_USERNAME: process.env.QQ_USERNAME ? "Set" : "❌ Missing",
       QQ_PASSWORD: process.env.QQ_PASSWORD ? "Set (hidden)" : "❌ Missing",
     }
 
@@ -31,9 +56,10 @@ export async function GET(request: Request) {
       process.env.QQ_OAUTH_URL,
       "https://login.qqcatalyst.com/oauth/token",
       "https://api.qqcatalyst.com/oauth/token",
-    ].filter(Boolean)
+    ].filter((tokenUrl): tokenUrl is string => Boolean(tokenUrl))
 
-    const tokenResults = []
+    const tokenResults: TokenTestResult[] = []
+    let successfulAccessToken: string | null = null
 
     for (const tokenUrl of tokenUrls) {
       console.log(`🔐 Testing token URL: ${tokenUrl}`)
@@ -61,14 +87,18 @@ export async function GET(request: Request) {
           status: clientCredentialsRes.status,
           success: clientCredentialsRes.ok,
           contentType: clientCredentialsRes.headers.get("content-type"),
-          response: clientText.substring(0, 500),
+          response: clientCredentialsRes.ok ? "[redacted]" : clientText.substring(0, 500),
           isJson: false,
           tokenData: null as any,
         }
 
         if (clientCredentialsRes.ok && clientText.startsWith("{")) {
           try {
-            clientResult.tokenData = JSON.parse(clientText)
+            const tokenData = JSON.parse(clientText)
+            if (!successfulAccessToken && typeof tokenData.access_token === "string") {
+              successfulAccessToken = tokenData.access_token
+            }
+            clientResult.tokenData = redactTokenData(tokenData)
             clientResult.isJson = true
           } catch (e) {
             console.log("Failed to parse as JSON")
@@ -92,11 +122,11 @@ export async function GET(request: Request) {
     const successfulToken = tokenResults.find((r) => r.success && r.tokenData?.access_token)
     const apiTests = []
 
-    if (successfulToken) {
+    if (successfulToken && successfulAccessToken) {
       console.log("✅ Found working token, testing API endpoints...")
 
       const baseUrl = process.env.QQ_BASE_URL || "https://api.qqcatalyst.com"
-      const accessToken = successfulToken.tokenData.access_token
+      const accessToken = successfulAccessToken
 
       const testEndpoints = [
         "/v1/Contacts/LastModifiedCreated?startDate=2024-01-01&endDate=2024-12-31&pageNumber=1&pageSize=1",
