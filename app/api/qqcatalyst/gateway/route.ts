@@ -5,8 +5,8 @@ import { type NextRequest, NextResponse } from "next/server"
 import { getQQCatalystToken } from "@/app/actions/qqcatalyst-token-actions"
 
 export async function GET(request: NextRequest) {
-  const { requireAuth } = await import("@/lib/auth/api-auth")
-  const authResult = await requireAuth(request)
+  const { requireAdmin } = await import("@/lib/auth/api-auth")
+  const authResult = await requireAdmin(request)
   if (authResult instanceof NextResponse) return authResult
 
   try {
@@ -61,8 +61,8 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  const { requireAuth } = await import("@/lib/auth/api-auth")
-  const authResult = await requireAuth(request)
+  const { requireAdmin } = await import("@/lib/auth/api-auth")
+  const authResult = await requireAdmin(request)
   if (authResult instanceof NextResponse) return authResult
 
   try {

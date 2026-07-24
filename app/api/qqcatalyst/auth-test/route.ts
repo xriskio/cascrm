@@ -5,9 +5,24 @@ export const runtime = "nodejs"
 
 const OAUTH_URL = "https://login.qqcatalyst.com/oauth/token"
 
+function redactTokenResponse(responseData: unknown) {
+  if (!responseData || typeof responseData !== "object" || Array.isArray(responseData)) {
+    return responseData
+  }
+
+  const redacted = { ...responseData } as Record<string, unknown>
+  for (const key of ["access_token", "refresh_token", "id_token", "client_secret", "password"]) {
+    if (key in redacted) {
+      redacted[key] = "[redacted]"
+    }
+  }
+
+  return redacted
+}
+
 export async function POST(request: NextRequest) {
-  const { requireAuth } = await import("@/lib/auth/api-auth")
-  const authResult = await requireAuth(request)
+  const { requireAdmin } = await import("@/lib/auth/api-auth")
+  const authResult = await requireAdmin(request)
   if (authResult instanceof NextResponse) return authResult
 
   try {
@@ -30,7 +45,9 @@ export async function POST(request: NextRequest) {
         {
           success: false,
           message: `Missing environment variables: ${missingVars.join(", ")}`,
-          envCheck: requiredVars,
+          envCheck: Object.fromEntries(
+            Object.keys(requiredVars).map((key) => [key, Boolean(requiredVars[key as keyof typeof requiredVars])]),
+          ),
         },
         { status: 400 },
       )
@@ -76,7 +93,7 @@ export async function POST(request: NextRequest) {
           method: method.name,
           status: response.status,
           success: response.ok,
-          response: responseData,
+          response: redactTokenResponse(responseData),
         })
 
         if (response.ok) {
