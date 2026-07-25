@@ -3,8 +3,11 @@
 import { fetchContactFiles, fetchAllContactFiles, fetchPolicyFiles, fetchAllPolicyFiles } from "@/lib/qqcatalyst/api"
 import { revalidatePath } from "next/cache"
 import type { PageOfBlobInfoDTO, FetchFilesParams } from "@/types/qqcatalyst-files"
+import { requireServerActionAuth } from "@/lib/auth/server-action-auth"
 
 export async function getClientFiles(params: FetchFilesParams): Promise<PageOfBlobInfoDTO> {
+  await requireServerActionAuth()
+
   try {
     const response = await fetchContactFiles({
       contactId: params.contactId,
@@ -25,6 +28,8 @@ export async function getAllClientFiles(params: {
   dlFileType: string
   maxPages?: number
 }) {
+  await requireServerActionAuth()
+
   try {
     const response = await fetchAllContactFiles({
       contactId: params.contactId,
@@ -40,6 +45,8 @@ export async function getAllClientFiles(params: {
 }
 
 export async function refreshClientFiles(clientId: string) {
+  await requireServerActionAuth()
+
   try {
     revalidatePath(`/clients/${clientId}`)
     revalidatePath(`/clients/${clientId}/documents`)
@@ -57,6 +64,8 @@ export async function getPolicyFiles(params: {
   pageNumber?: number
   pageSize?: number
 }): Promise<PageOfBlobInfoDTO> {
+  await requireServerActionAuth()
+
   try {
     const response = await fetchPolicyFiles({
       contactId: params.contactId,
@@ -79,6 +88,8 @@ export async function getAllPolicyFiles(params: {
   dlFileType: string
   maxPages?: number
 }) {
+  await requireServerActionAuth()
+
   try {
     const response = await fetchAllPolicyFiles({
       contactId: params.contactId,

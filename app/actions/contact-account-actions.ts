@@ -4,11 +4,14 @@ import { createClient } from "@/lib/supabase/server"
 import { fetchContactAccountInfo } from "@/lib/qqcatalyst/api"
 import type { Database } from "@/types/supabase"
 import type { ContactAccountInfoDTO } from "@/types/qqcatalyst-account"
+import { requireServerActionAuth } from "@/lib/auth/server-action-auth"
 
 /**
  * Fetch and cache contact account information
  */
 export async function getContactAccountInfo(contactId: string) {
+  await requireServerActionAuth()
+
   try {
     const supabase = await createClient()
 
@@ -103,6 +106,8 @@ export async function getContactAccountInfo(contactId: string) {
  * Refresh contact account information from QQCatalyst
  */
 export async function refreshContactAccountInfo(contactId: string) {
+  await requireServerActionAuth()
+
   try {
     const supabase = await createClient()
 
