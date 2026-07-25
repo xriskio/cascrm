@@ -2,8 +2,11 @@
 
 import { createClient } from "@/lib/supabase/server"
 import { fetchCustomerDetailSummary } from "@/lib/qqcatalyst/api"
+import { requireServerActionAuth } from "@/lib/auth/server-action-auth"
 
 export async function getCustomerDetailSummary(customerId: string) {
+  await requireServerActionAuth()
+
   try {
     // First check if we have this data in the database
     const supabase = await createClient()
@@ -60,6 +63,8 @@ export async function getCustomerDetailSummary(customerId: string) {
 }
 
 export async function storeCustomerDetails(customerId: string, details: any) {
+  await requireServerActionAuth()
+
   try {
     const supabase = await createClient()
     const { data, error } = await supabase.from("customer_details").upsert({
