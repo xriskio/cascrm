@@ -353,17 +353,34 @@ export async function markAsRenewed(renewalId: string, renewalData?: {
 }) {
   try {
     const supabase = await createClient()
+    const updates: {
+      status: string
+      date_renewal_sent: string
+      updated_at: string
+      renewal_premium?: number
+      renewal_commission?: number
+      notes?: string
+    } = {
+      status: "renewed",
+      date_renewal_sent: new Date().toISOString(),
+      updated_at: new Date().toISOString(),
+    }
+
+    if (renewalData?.renewal_premium !== undefined) {
+      updates.renewal_premium = renewalData.renewal_premium
+    }
+
+    if (renewalData?.renewal_commission !== undefined) {
+      updates.renewal_commission = renewalData.renewal_commission
+    }
+
+    if (renewalData?.notes !== undefined) {
+      updates.notes = renewalData.notes
+    }
 
     const { data, error } = await supabase
       .from("renewals")
-      .update({
-        status: "renewed",
-        date_renewal_sent: new Date().toISOString(),
-        renewal_premium: renewalData?.renewal_premium ?? null,
-        renewal_commission: renewalData?.renewal_commission ?? null,
-        notes: renewalData?.notes ?? null,
-        updated_at: new Date().toISOString(),
-      })
+      .update(updates)
       .eq("id", renewalId)
       .select()
       .single()
