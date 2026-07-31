@@ -247,8 +247,7 @@ export async function fetchAllContacts(maxPages = 10) {
       })
 
       if (!response.isSuccess) {
-        console.error("Error in contacts pagination:", response.errorMessage)
-        break
+        throw new Error(response.errorMessage || "QQCatalyst contacts import failed")
       }
 
       allContacts.push(...response.data)
@@ -282,8 +281,7 @@ export async function fetchAllPolicies(maxPages = 10) {
       })
 
       if (!response.isSuccess) {
-        console.error("Error in policies pagination:", response.errorMessage)
-        break
+        throw new Error(response.errorMessage || "QQCatalyst policies import failed")
       }
 
       allPolicies.push(...response.data)
