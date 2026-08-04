@@ -1,14 +1,19 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
+import { requireAdmin } from "@/lib/auth/api-auth"
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 
 export async function GET(request: NextRequest) {
+  const authResult = await requireAdmin(request)
+  if (authResult instanceof NextResponse) return authResult
+
   try {
     const { searchParams } = new URL(request.url)
     const code = searchParams.get("code")
+    const state = searchParams.get("state")
     const error = searchParams.get("error")
     const errorDescription = searchParams.get("error_description")
 
@@ -23,6 +28,11 @@ export async function GET(request: NextRequest) {
     // Verify we have an authorization code
     if (!code) {
       return NextResponse.redirect(`${process.env.NEXT_PUBLIC_APP_URL}/qqcatalyst/oauth?error=no_authorization_code`)
+    }
+
+    const expectedState = request.cookies.get("oauth_state")?.value
+    if (!state || !expectedState || state !== expectedState) {
+      return NextResponse.redirect(`${process.env.NEXT_PUBLIC_APP_URL}/qqcatalyst/oauth?error=invalid_oauth_state`)
     }
 
     // Exchange authorization code for access token
@@ -56,6 +66,7 @@ export async function GET(request: NextRequest) {
     const response = NextResponse.redirect(
       `${process.env.NEXT_PUBLIC_APP_URL}/qqcatalyst/oauth?success=oauth_completed`,
     )
+    response.cookies.delete("oauth_state")
 
     response.cookies.set("qqc_access_token", tokenData.access_token, {
       httpOnly: true,
@@ -76,7 +87,7 @@ export async function GET(request: NextRequest) {
     return response
   } catch (error) {
     return NextResponse.redirect(
-      `${process.env.NEXT_PUBLIC_APP_URL}/qqcatalyst/oauth?error=${encodeURIComponent(error.message)}`,
+      `${process.env.NEXT_PUBLIC_APP_URL}/qqcatalyst/oauth?error=${encodeURIComponent(error instanceof Error ? error.message : "oauth_callback_failed")}`,
     )
   }
 }

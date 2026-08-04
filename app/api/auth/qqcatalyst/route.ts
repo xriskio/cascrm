@@ -1,6 +1,10 @@
 import { type NextRequest, NextResponse } from "next/server"
+import { requireAdmin } from "@/lib/auth/api-auth"
 
 export async function GET(request: NextRequest) {
+  const authResult = await requireAdmin(request)
+  if (authResult instanceof NextResponse) return authResult
+
   try {
     console.log("Starting QQCatalyst OAuth flow...")
 
@@ -26,9 +30,8 @@ export async function GET(request: NextRequest) {
     const redirectUri = `${baseUrl}/api/auth/qqcatalyst/callback`
     console.log("Redirect URI:", redirectUri)
 
-    // Generate state for security
-    const state = Math.random().toString(36).substring(7)
-    console.log("Generated state:", state)
+    // Generate an unpredictable CSRF token that the callback must echo back.
+    const state = crypto.randomUUID()
 
     // Build authorization URL
     const authParams = new URLSearchParams({
@@ -54,13 +57,15 @@ export async function GET(request: NextRequest) {
     return response
   } catch (error) {
     console.error("QQCatalyst auth error:", error)
+    const errorMessage = error instanceof Error ? error.message : "Failed to initiate authentication"
+    const errorStack = error instanceof Error ? error.stack : undefined
 
     // Return detailed error information
     return NextResponse.json(
       {
         error: "Failed to initiate authentication",
-        details: error.message,
-        stack: process.env.NODE_ENV === "development" ? error.stack : undefined,
+        details: errorMessage,
+        stack: process.env.NODE_ENV === "development" ? errorStack : undefined,
       },
       { status: 500 },
     )
