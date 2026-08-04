@@ -57,13 +57,15 @@ export async function GET(request: NextRequest) {
     return response
   } catch (error) {
     console.error("QQCatalyst auth error:", error)
+    const errorMessage = error instanceof Error ? error.message : "Failed to initiate authentication"
+    const errorStack = error instanceof Error ? error.stack : undefined
 
     // Return detailed error information
     return NextResponse.json(
       {
         error: "Failed to initiate authentication",
-        details: error.message,
-        stack: process.env.NODE_ENV === "development" ? error.stack : undefined,
+        details: errorMessage,
+        stack: process.env.NODE_ENV === "development" ? errorStack : undefined,
       },
       { status: 500 },
     )
