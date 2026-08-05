@@ -189,7 +189,7 @@ export default function QQCatalystApiStatusPage() {
               {loading ? "Checking..." : "Refresh Status"}
             </Button>
 
-            <Button onClick={handleImport} disabled={importLoading || (status && !status.success)}>
+            <Button onClick={handleImport} disabled={importLoading || Boolean(status && !status.success)}>
               <Download className={`h-4 w-4 mr-2 ${importLoading ? "animate-spin" : ""}`} />
               {importLoading ? "Importing..." : "Import Data"}
             </Button>
