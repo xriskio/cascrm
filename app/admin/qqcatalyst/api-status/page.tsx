@@ -17,6 +17,23 @@ interface ApiStatus {
   }[]
 }
 
+interface ImportSummary {
+  contactsImported?: number
+  clientsImported?: number
+  policiesFetched?: number
+  renewalsImported?: number
+}
+
+function formatImportSummary(data: any) {
+  const summary: ImportSummary = data?.data || {}
+  const contactsImported = summary.contactsImported ?? data?.contacts ?? 0
+  const clientsImported = summary.clientsImported ?? contactsImported
+  const policiesFetched = summary.policiesFetched ?? data?.policies ?? 0
+  const renewalsImported = summary.renewalsImported ?? data?.renewals ?? 0
+
+  return `Imported ${contactsImported} contacts, ${clientsImported} clients, fetched ${policiesFetched} policies, and imported ${renewalsImported} renewals`
+}
+
 export default function QQCatalystApiStatusPage() {
   const [status, setStatus] = useState<ApiStatus | null>(null)
   const [loading, setLoading] = useState(true)
@@ -31,7 +48,7 @@ export default function QQCatalystApiStatusPage() {
       const authData = await authResponse.json()
 
       // Check basic endpoints
-      const endpoints = []
+      const endpoints: ApiStatus["endpoints"] = []
 
       try {
         const contactsResponse = await fetch("/api/qqcatalyst/test?endpoint=Contacts&limit=1")
@@ -89,7 +106,7 @@ export default function QQCatalystApiStatusPage() {
       if (data.success) {
         toast({
           title: "Import Successful",
-          description: `Imported ${data.data.contactsImported} contacts, ${data.data.policiesImported} policies, ${data.data.clientsImported} clients, and ${data.data.renewalsImported} renewals`,
+          description: formatImportSummary(data),
         })
       } else {
         toast({
@@ -172,7 +189,7 @@ export default function QQCatalystApiStatusPage() {
               {loading ? "Checking..." : "Refresh Status"}
             </Button>
 
-            <Button onClick={handleImport} disabled={importLoading || (status && !status.success)}>
+            <Button onClick={handleImport} disabled={importLoading || Boolean(status && !status.success)}>
               <Download className={`h-4 w-4 mr-2 ${importLoading ? "animate-spin" : ""}`} />
               {importLoading ? "Importing..." : "Import Data"}
             </Button>
