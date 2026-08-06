@@ -153,6 +153,7 @@ export async function POST(request: NextRequest) {
 
       return {
         // Let Supabase generate UUID automatically
+        qq_policy_id: String(policyId),
         policy_id: String(policyId),
         policy_number: policy.PolicyNumber || "",
         client_name: policy.CustomerName || "Unknown",
@@ -175,11 +176,12 @@ export async function POST(request: NextRequest) {
       }
     })
 
-    // Insert renewals into our database
+    // Insert only new QQ policies. The qq_policy_id unique key prevents reruns from
+    // creating duplicate renewal rows for the same policy.
     const supabase = await createClient()
     const { data, error } = await supabase
       .from("renewals")
-      .insert(transformedRenewals)
+      .upsert(transformedRenewals, { onConflict: "qq_policy_id", ignoreDuplicates: true })
       .select()
 
     if (error) {
