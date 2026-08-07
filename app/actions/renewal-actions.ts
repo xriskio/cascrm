@@ -1,6 +1,7 @@
 "use server"
 
 import { createClient } from "@/lib/supabase/server"
+import { getDuplicateRenewalIds } from "@/lib/renewals/dedupe"
 
 export async function getRenewals() {
   try {
@@ -98,7 +99,8 @@ export async function removeDuplicateRenewals() {
   try {
     const supabase = await createClient()
 
-    // Find duplicates based on policy_number and client_name
+    // Find duplicates based on complete policy/insured keys. Rows missing either
+    // side are not safe to dedupe automatically.
     const { data: renewals, error: fetchError } = await supabase
       .from("renewals")
       .select("*")
@@ -106,18 +108,7 @@ export async function removeDuplicateRenewals() {
 
     if (fetchError) throw fetchError
 
-    const duplicateGroups = new Map()
-    const toDelete: string[] = []
-
-    renewals?.forEach((renewal) => {
-      const key = `${renewal.policy_number}-${renewal.client_name}`
-      if (duplicateGroups.has(key)) {
-        // Keep the first (newest) and mark others for deletion
-        toDelete.push(renewal.id)
-      } else {
-        duplicateGroups.set(key, renewal)
-      }
-    })
+    const toDelete = getDuplicateRenewalIds(renewals || [])
 
     if (toDelete.length > 0) {
       const { error: deleteError } = await supabase.from("renewals").delete().in("id", toDelete)
