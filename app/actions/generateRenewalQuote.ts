@@ -2,15 +2,17 @@
 
 import { createClient } from "@/lib/supabase"
 import { handleAsyncError } from "@/lib/error-utils"
-
-const adminSupabase = createClient({ useServiceRole: true })
+import { requireRoleServerAction } from "@/lib/auth/helpers"
 
 export async function generateRenewalQuote(renewalId: string, quoteData: any) {
   try {
+    await requireRoleServerAction("agent")
+
     // Generate unique quote number
     const timestamp = Date.now()
     const random = Math.floor(Math.random() * 1000)
     const quoteNumber = `RQ-${timestamp}-${random}`
+    const adminSupabase = createClient({ useServiceRole: true })
 
     // Update renewal with quote data
     const { data, error } = await adminSupabase
