@@ -68,10 +68,11 @@ describe("renewal API write safety", () => {
         insured_name: "Safe Client",
       }),
     ])
-    const inserted = insert.mock.calls[0][0][0]
+    const inserted = (insert.mock.calls[0]?.[0] as Array<Record<string, unknown>>)[0]
+    expect(inserted).toBeDefined()
     expect(inserted).not.toHaveProperty("id")
     expect(inserted).not.toHaveProperty("created_at")
-    expect(inserted.updated_at).not.toBe("2000-01-01T00:00:00Z")
+    expect(inserted?.updated_at).not.toBe("2000-01-01T00:00:00Z")
   })
 
   it("drops protected fields before updating a renewal", async () => {
@@ -104,10 +105,11 @@ describe("renewal API write safety", () => {
         premium: 0,
       })
     )
-    const updated = update.mock.calls[0][0]
+    const updated = update.mock.calls[0]?.[0] as Record<string, unknown>
+    expect(updated).toBeDefined()
     expect(updated).not.toHaveProperty("id")
     expect(updated).not.toHaveProperty("created_at")
-    expect(updated.updated_at).not.toBe("2000-01-01T00:00:00Z")
+    expect(updated?.updated_at).not.toBe("2000-01-01T00:00:00Z")
   })
 
   it("preserves terminal status when logging a renewal email", async () => {
