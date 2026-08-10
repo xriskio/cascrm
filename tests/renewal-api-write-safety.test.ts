@@ -41,12 +41,14 @@ describe("renewal API write safety", () => {
   })
 
   it("drops protected fields before creating a renewal", async () => {
-    const insert = vi.fn(() =>
-      singleResult({
+    let inserted: Record<string, unknown> | undefined
+    const insert = vi.fn((rows: Array<Record<string, unknown>>) => {
+      inserted = rows[0]
+      return singleResult({
         data: { id: renewalId, status: "pending" },
         error: null,
       })
-    )
+    })
     mockCreateClient.mockResolvedValue({
       from: vi.fn(() => ({ insert })),
     })
@@ -68,7 +70,6 @@ describe("renewal API write safety", () => {
         insured_name: "Safe Client",
       }),
     ])
-    const inserted = (insert.mock.calls[0]?.[0] as Array<Record<string, unknown>>)[0]
     expect(inserted).toBeDefined()
     expect(inserted).not.toHaveProperty("id")
     expect(inserted).not.toHaveProperty("created_at")
@@ -76,14 +77,18 @@ describe("renewal API write safety", () => {
   })
 
   it("drops protected fields before updating a renewal", async () => {
-    const update = vi.fn(() => ({
-      eq: vi.fn(() =>
-        singleResult({
-          data: { id: renewalId, status: "completed" },
-          error: null,
-        })
-      ),
-    }))
+    let updated: Record<string, unknown> | undefined
+    const update = vi.fn((payload: Record<string, unknown>) => {
+      updated = payload
+      return {
+        eq: vi.fn(() =>
+          singleResult({
+            data: { id: renewalId, status: "completed" },
+            error: null,
+          })
+        ),
+      }
+    })
     mockCreateClient.mockResolvedValue({
       from: vi.fn(() => ({ update })),
     })
@@ -105,7 +110,6 @@ describe("renewal API write safety", () => {
         premium: 0,
       })
     )
-    const updated = update.mock.calls[0]?.[0] as Record<string, unknown>
     expect(updated).toBeDefined()
     expect(updated).not.toHaveProperty("id")
     expect(updated).not.toHaveProperty("created_at")
