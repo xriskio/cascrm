@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { requireAuth } from "@/lib/auth/api-auth"
+import { sanitizeRenewalWritePayload } from "./write-payload"
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -69,8 +70,13 @@ export async function POST(request: NextRequest) {
   try {
     const supabase = await createClient()
     const body = await request.json()
+    const renewalPayload = sanitizeRenewalWritePayload(body)
 
-    const { data: renewal, error } = await supabase.from("renewals").insert([body]).select().single()
+    if (!renewalPayload || Object.keys(renewalPayload).length <= 1) {
+      return NextResponse.json({ error: "No valid renewal fields provided" }, { status: 400 })
+    }
+
+    const { data: renewal, error } = await supabase.from("renewals").insert([renewalPayload]).select().single()
 
     if (error) {
       console.error("Error creating renewal:", error)
