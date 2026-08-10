@@ -5,6 +5,16 @@ import { requireAuth } from "@/lib/auth/api-auth"
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
+const TERMINAL_RENEWAL_STATUSES = new Set([
+  "completed",
+  "renewed",
+  "bound",
+  "declined",
+  "non-renewed",
+  "lost",
+  "archived",
+])
+
 export async function POST(
   request: NextRequest,
   { params }: { params: { renewalId: string } }
@@ -23,13 +33,30 @@ export async function POST(
     }
 
     const supabase = await createClient()
+    const { data: existingRenewal, error: fetchError } = await supabase
+      .from("renewals")
+      .select("status")
+      .eq("id", renewalId)
+      .single()
+
+    if (fetchError) {
+      console.error("Error fetching renewal before logging email:", fetchError)
+      return NextResponse.json({ error: fetchError.message }, { status: 500 })
+    }
+
+    const currentStatus = typeof existingRenewal?.status === "string" ? existingRenewal.status.toLowerCase() : ""
+    const updatePayload: Record<string, string> = {
+      date_sent_to_insured: new Date(sent_at || Date.now()).toISOString().split('T')[0],
+    }
+
+    if (!TERMINAL_RENEWAL_STATUSES.has(currentStatus)) {
+      updatePayload.status = "sent_to_insured"
+    }
+
     // Update the renewal record to log the email send
     const { data, error } = await supabase
       .from("renewals")
-      .update({
-        date_sent_to_insured: new Date(sent_at || Date.now()).toISOString().split('T')[0],
-        status: 'sent_to_insured',
-      })
+      .update(updatePayload)
       .eq("id", renewalId)
       .select()
       .single()
