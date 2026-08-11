@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server"
+import { type NextRequest, NextResponse } from "next/server"
 import { drizzle } from "drizzle-orm/postgres-js"
 import postgres from "postgres"
 import { clients } from "@/shared/schema"
@@ -63,7 +63,7 @@ async function fetchQQData(endpoint: string, page: number = 1) {
   return response.json()
 }
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   const { requireAdmin } = await import("@/lib/auth/api-auth")
   const authResult = await requireAdmin(request)
   if (authResult instanceof NextResponse) return authResult

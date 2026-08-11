@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server"
+import { type NextRequest, NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 
 const QQ_API_URL = process.env.QQCATALYST_API_URL
@@ -28,7 +28,7 @@ async function fetchContacts(pageNumber: number = 1) {
   return response.json()
 }
 
-export async function POST(request: Request) {
+export async function POST(request: NextRequest) {
   const { requireAdmin } = await import("@/lib/auth/api-auth")
   const authResult = await requireAdmin(request)
   if (authResult instanceof NextResponse) return authResult
