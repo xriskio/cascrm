@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server"
+import { type NextRequest, NextResponse } from "next/server"
 import { QQCatalystClient } from "@/lib/qqcatalyst/client"
 import { createClient } from "@/lib/supabase/server"
 
@@ -6,9 +6,9 @@ export const dynamic = "force-dynamic"
 export const maxDuration = 60
 
 // GET method for client page import button
-export async function GET(request: Request) {
-  const { requireAuth } = await import("@/lib/auth/api-auth")
-  const authResult = await requireAuth(request)
+export async function GET(request: NextRequest) {
+  const { requireAdmin } = await import("@/lib/auth/api-auth")
+  const authResult = await requireAdmin(request)
   if (authResult instanceof NextResponse) return authResult
 
   try {

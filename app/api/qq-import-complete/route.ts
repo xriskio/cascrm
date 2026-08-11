@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server"
+import { type NextRequest, NextResponse } from "next/server"
 import { createClient } from "@/lib/supabase/server"
 import { upsertContacts, upsertPolicies, upsertRenewals, upsertLocations, upsertVehicles } from "./previous-functions" // Assuming these functions are in a separate file
 
@@ -298,9 +298,9 @@ async function importAll(supabase: any) {
   }
 }
 
-export async function POST(request: Request) {
-  const { requireAuth } = await import("@/lib/auth/api-auth")
-  const authResult = await requireAuth(request)
+export async function POST(request: NextRequest) {
+  const { requireAdmin } = await import("@/lib/auth/api-auth")
+  const authResult = await requireAdmin(request)
   if (authResult instanceof NextResponse) return authResult
 
   const supabase = await createClient()
@@ -326,6 +326,6 @@ export async function POST(request: Request) {
   }
 }
 
-export async function GET(request: Request) {
+export async function GET(request: NextRequest) {
   return POST(request)
 }
