@@ -5,8 +5,8 @@ export const dynamic = "force-dynamic"
 export const runtime = "nodejs"
 
 export async function POST(request: NextRequest) {
-  const { requireAuth } = await import("@/lib/auth/api-auth")
-  const authResult = await requireAuth(request)
+  const { requireAdmin } = await import("@/lib/auth/api-auth")
+  const authResult = await requireAdmin(request)
   if (authResult instanceof NextResponse) return authResult
 
   try {

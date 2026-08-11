@@ -299,8 +299,8 @@ async function importAll(supabase: any) {
 }
 
 export async function POST(request: Request) {
-  const { requireAuth } = await import("@/lib/auth/api-auth")
-  const authResult = await requireAuth(request)
+  const { requireAdmin } = await import("@/lib/auth/api-auth")
+  const authResult = await requireAdmin(request)
   if (authResult instanceof NextResponse) return authResult
 
   const supabase = await createClient()

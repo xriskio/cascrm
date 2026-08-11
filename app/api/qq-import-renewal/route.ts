@@ -86,8 +86,8 @@ async function fetchCustomerDetails(token: string, customerId: number) {
 }
 
 export async function GET(request: Request) {
-  const { requireAuth } = await import("@/lib/auth/api-auth")
-  const authResult = await requireAuth(request)
+  const { requireAdmin } = await import("@/lib/auth/api-auth")
+  const authResult = await requireAdmin(request)
   if (authResult instanceof NextResponse) return authResult
 
   try {
